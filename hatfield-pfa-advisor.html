@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hatfield Heath PFA &mdash; Governance Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #1a3a8f;
+  --green-light: #2347b0;
+  --green-pale: #e8eef9;
+  --blue: #2155a3;
+  --blue-pfa: #3a7bd5;
+  --blue-pale: #e8f0fb;
+  --cream: #faf8f4;
+  --warm-white: #ffffff;
+  --text: #1e2a1e;
+  --text-mid: #4a5a4a;
+  --text-light: #6b7c6b;
+  --border: #d8e4d8;
+  --shadow: 0 4px 20px rgba(45,106,53,0.10);
+  --shadow-lg: 0 8px 40px rgba(45,106,53,0.15);
+  --allowed: #1a3a8f;
+  --allowed-bg: #e8eef9;
+  --caution: #7a4f00;
+  --caution-bg: #fff8e6;
+  --denied: #8b1a1a;
+  --denied-bg: #fdf0f0;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', Georgia, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.disclaimer-banner {
+  background: #0f2260;
+  color: rgba(255,255,255,0.88);
+  text-align: center;
+  padding: 0.6rem 1.5rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+}
+header {
+  background: var(--warm-white);
+  border-bottom: 3px solid var(--green);
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  box-shadow: 0 2px 12px rgba(45,106,53,0.08);
+}
+.logo-wrap img { width: 90px; height: 90px; object-fit: contain; }
+.header-text h1 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--green);
+  line-height: 1.2;
+}
+.header-text .subtitle {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+main { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.section { margin-bottom: 2rem; }
+.section-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--green-pale);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+.card {
+  background: var(--warm-white);
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+.card-icon { font-size: 1.6rem; margin-bottom: 0.5rem; }
+.card h3 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.card p {
+  font-size: 0.82rem;
+  color: var(--text-mid);
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+.card-btn {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--green);
+  border: 1.5px solid var(--green);
+  border-radius: 20px;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  background: none;
+  font-family: inherit;
+}
+.topics { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2rem; }
+.topic-pill {
+  background: var(--warm-white);
+  border: 1.5px solid var(--blue);
+  color: var(--blue);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.qa-section {
+  background: var(--warm-white);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  margin-bottom: 1.5rem;
+}
+.qa-disclaimer {
+  background: #fff8e6;
+  border: 1.5px solid #e8c84a;
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  font-size: 0.8rem;
+  color: #5a4a00;
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+.qa-disclaimer strong { color: #3a3000; }
+.search-row { display: flex; gap: 0.75rem; margin-bottom: 0.5rem; }
+@media (max-width: 600px) { .search-row { flex-direction: column; } }
+#questionInput {
+  flex: 1;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+}
+#questionInput:focus { border-color: var(--green); }
+#searchBtn {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.search-hint { font-size: 0.75rem; color: var(--text-light); margin-bottom: 1rem; }
+#answerBox {
+  display: none;
+  margin-top: 1rem;
+  border-radius: 10px;
+  padding: 1.25rem;
+  border: 2px solid;
+}
+#answerBox.allowed { background: var(--allowed-bg); border-color: var(--allowed); }
+#answerBox.caution { background: var(--caution-bg); border-color: #c8920a; }
+#answerBox.denied { background: var(--denied-bg); border-color: var(--denied); }
+#answerBox.fallback { background: var(--blue-pale); border-color: var(--blue); }
+.answer-verdict {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  font-family: 'Lora', Georgia, serif;
+}
+#answerBox.allowed .answer-verdict { color: var(--allowed); }
+#answerBox.caution .answer-verdict { color: var(--caution); }
+#answerBox.denied .answer-verdict { color: var(--denied); }
+#answerBox.fallback .answer-verdict { color: var(--blue); }
+.answer-text { font-size: 0.9rem; line-height: 1.65; color: var(--text); margin-bottom: 0.6rem; }
+.answer-source { font-size: 0.75rem; color: var(--text-light); font-style: italic; }
+.ai-section {
+  background: var(--warm-white);
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.ai-toggle {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--blue);
+  text-align: left;
+}
+.ai-arrow { transition: transform 0.2s; font-size: 0.8rem; display: inline-block; }
+.ai-body { display: none; padding: 0 1.5rem 1.5rem; border-top: 1px solid var(--border); }
+.ai-intro { font-size: 0.85rem; color: var(--text-mid); margin: 1rem 0 0.75rem; line-height: 1.6; }
+.prompt-box {
+  background: #f5f5f5;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.78rem;
+  font-family: monospace;
+  line-height: 1.6;
+  color: #333;
+  white-space: pre-wrap;
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 0.75rem;
+}
+.copy-btn {
+  background: var(--blue);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.copy-btn.copied { background: var(--green); }
+.docs-btn {
+  width: 100%;
+  background: var(--warm-white);
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-mid);
+  cursor: pointer;
+  text-align: left;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--warm-white);
+  border-radius: 16px;
+  max-width: 680px;
+  width: 100%;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+}
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+.modal-header h2 {
+  font-family: 'Lora', Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--green);
+  font-weight: 600;
+}
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  color: var(--text-light);
+  line-height: 1;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: inherit;
+}
+.modal-body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+.modal-body h3 {
+  font-family: 'Lora', Georgia, serif;
+  color: var(--green);
+  font-size: 1rem;
+  margin: 1rem 0 0.4rem;
+}
+.modal-body h3:first-child { margin-top: 0; }
+.modal-body ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+.modal-body li { margin-bottom: 0.3rem; }
+.modal-body p { margin-bottom: 0.6rem; }
+.modal-body table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.83rem; }
+.modal-body th { background: var(--green-pale); color: var(--green); padding: 0.5rem 0.75rem; text-align: left; border: 1px solid var(--border); }
+.modal-body td { padding: 0.5rem 0.75rem; border: 1px solid var(--border); vertical-align: top; }
+.modal-body .tag-allowed { color: var(--allowed); font-weight: 700; }
+.modal-body .tag-caution { color: var(--caution); font-weight: 700; }
+.modal-body .tag-denied { color: var(--denied); font-weight: 700; }
+.modal-body .policy-box {
+  background: #edf1fb;
+  border-left: 4px solid var(--green);
+  padding: 0.75rem 1rem;
+  margin: 0.75rem 0;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+}
+.tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--cream); flex-shrink: 0; }
+.tab-btn {
+  flex: 1;
+  padding: 0.7rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text-mid);
+  border-bottom: 3px solid transparent;
+}
+.tab-btn.active { color: var(--green); border-bottom-color: var(--green); background: var(--warm-white); }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="passwordScreen" style="display:none;position:fixed;inset:0;background:#0f2260;z-index:9999;display:flex;align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:white;border-radius:16px;padding:2.5rem 2rem;max-width:380px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" style="width:80px;height:80px;object-fit:contain;margin-bottom:1rem;" id="pwLogo">
+    <h2 style="font-family:'Lora',Georgia,serif;color:#1a3a8f;font-size:1.3rem;margin-bottom:0.4rem;">Hatfield Heath PFA</h2>
+    <p style="font-size:0.85rem;color:#666;margin-bottom:1.5rem;">Governance Advisor &mdash; Committee Access</p>
+    <input type="password" id="pwInput" placeholder="Enter password" style="width:100%;border:2px solid #d0d8e8;border-radius:8px;padding:0.7rem 1rem;font-size:1rem;font-family:inherit;outline:none;margin-bottom:0.75rem;text-align:center;">
+    <button id="pwBtn" style="width:100%;background:#1a3a8f;color:white;border:none;border-radius:8px;padding:0.75rem;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;">Enter</button>
+    <div id="pwError" style="color:#8b1a1a;font-size:0.82rem;margin-top:0.6rem;display:none;">Incorrect password. Please try again.</div>
+  </div>
+</div>
+
+<div id="mainContent" style="display:none;">
+
+<div class="disclaimer-banner">
+  This guide is based on publicly available information and our governing documents as understood at the time of publication. It is intended as a helpful reference only, is not actively maintained, and should not be used as a substitute for speaking with a PFA officer or conducting your own research.
+</div>
+
+<header>
+  <div class="logo-wrap">
+    <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIbGNtcwIQAABtbnRyUkdCIFhZWiAH4gADABQACQAOAB1hY3NwTVNGVAAAAABzYXdzY3RybAAAAAAAAAAAAAAAAAAA9tYAAQAAAADTLWhhbmSdkQA9QICwPUB0LIGepSKOAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAAF9jcHJ0AAABDAAAAAx3dHB0AAABGAAAABRyWFlaAAABLAAAABRnWFlaAAABQAAAABRiWFlaAAABVAAAABRyVFJDAAABaAAAAGBnVFJDAAABaAAAAGBiVFJDAAABaAAAAGBkZXNjAAAAAAAAAAV1UkdCAAAAAAAAAAAAAAAAdGV4dAAAAABDQzAAWFlaIAAAAAAAAPNUAAEAAAABFslYWVogAAAAAAAAb6AAADjyAAADj1hZWiAAAAAAAABilgAAt4kAABjaWFlaIAAAAAAAACSgAAAPhQAAtsRjdXJ2AAAAAAAAACoAAAB8APgBnAJ1A4MEyQZOCBIKGAxiDvQRzxT2GGocLiBDJKwpai5+M+s5sz/WRldNNlR2XBdkHWyGdVZ+jYgskjacq6eMstu+mcrH12Xkd/H5////2wBDAAcHBwcHBwwHBwwRDAwMERcRERERFx4XFxcXFx4kHh4eHh4eJCQkJCQkJCQrKysrKysyMjIyMjg4ODg4ODg4ODj/2wBDAQkJCQ4NDhkNDRk7KCEoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAJEAkUDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6RooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKTNLSYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAM0ZoxRigAzRmjFGKADNGaMUYoAWiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopMigBaKj8xAwQkZPOKfkGgBaKKKACiiigBKKKzNR1a00tQ94WVTn5gpYDHrgcUCbsadFcvF4y8MzY2X0X4nH861bfWNLuzi2uYpP8AdcE/lRcSnF7M06WmB1PQ07OaChaKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopM0ALVG/W8a0kGnsiTlTsaQEqD7gYq7migTVz5u03U9bsfGbLq8rSXIDxNk8cjI2joB9K9s0LUJLsESGvIPHCDTvHEF4OFkMT/kcH9K7vT9TstHeSW+lWKNT1Y/y9amOlzkwz5eaMmek0VwEXxJ8LSz+SJmXnG5kIX867KC+trjBicEHkEVSOmM4y+Fl6iiigsKjZQwIIyKkpD0oEz5Z8TWUEXjO4s7VQqGdcKOnzBSf1J4rvofDun6zI0MsYjccCSMbWHvkVxU7/AG/x7NJ1H2lj+Ccf0r13w0m64aT1NRFXucOGhGXM2jzWXWPEPgfVzpl7M1xbjDLuJOUPQqTz+HSvX9F8QRX6Ic5DAEGvM/i6Yftdgq48wJIT/u5GP1zTfCnnQWdoGyCRn8CeP0oT1sVQk1UdPoe8g5GRS1XtyTCpPpVirO0KKKillSGNpZDtVAWJPYDk0APpa4zR/HOia3PLb2jMHjG75xjcOmRXWwTxzruQ5FFyYyUldMnooooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKQ0AFFRySxwoZJWCqOpPAFc9B4u8OXNz9kgvYmkzgDPU+xoJc0tGzpDwK8r8QeNhp3iyz09HxbREi454y4wM/7vWvTRMkoKxsMmvn7x54Q/sWCPVhO9y88rCd3wBubkYA6d+5pSdjnxUpxjeB303xG01ZGgsIpb2ToFiXj8Sa7a11SO5RDtKM6glW6qT2ryTwwIpbe3ljCoHUAhRjkcGvXLSxgjUOvJxRG+5tS5muZs8i+LttiSxvVHUMmfpg1Jpmn2t7LDeXwF1JMivmQfKNw6KvQYrd+Ktr5vh9LgDmGZfybI/wAKwfC0/mabZSf3QUP/AAE1PWxzRivbyTI/G/g20ttKbWLCJYmiI3qowCp4zj2NQeDdQnFhCxbIjYp+A6fzr1fXLf8AtDw5d2/UvA+PqBkfrXh3gmbdaXEJ6qyv+fFGz0DlUK6t1Poy1k82FX9RVisjR5PMs1rXqztEqOZxHE0h6KpP5VLWNr9yLXRbyc8bYW/UUMmTsmz5y8Nn7R4hmujyQJH/AD//AF16xpOoXdpE4tLGa5k6DGFTP+8T0/CvLPBafvbuc9VRV/76P/1q958Owj7Jz3qYbHLhIv2d11PNp/Cuqazqrax4mdRnG2CI54HRSegH5k12mmaMxnErrtVeAOwxXa/Z4upWnkLGpI4Ap2N4Uowu0eM6t8Q9c0rU5NIFlCHjcKCWY5B6HjHWupn+IOjWBEV9J+8AG5YwWwcc15K+/wAS+Mri4DERo7OWHUInAx7niuyi8H2OtwvCEEJz8sijkc/r+NSm3sctKVWXM4s9N03xBpeq263VnLuR+B2OfQitWVY54mjYZVwQR6g1wFj4R/siJLWyZtoySx6knv6VxE3jvxbp2qtorrbyyJL5Y+Q888Hhvxqr23OiVXkSVTqd7a+AtK0lpJ9N3+ZIMZds7R1wvFdVpdm9pHsc1S07WvtjiMgZ746V0dM1hFRVooWiiigoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopDQAtFU/tlsLn7HvHm7d+3vjpmrQIPSgLi0UVk6pq0OlxBnV5ZJDiOKMbnc+gH8z2oE3Y1qQ14vqXxH8RaZdBbzSxBGTwshbcR/vDjP4V2mieMbLWoFmjBQk4ZW7H096SkmZQrwk+VblLWI4fFWpz6JJcNFa2Kq06RnDSO+cAnsqgc+pPtXn/ifwJBaWT6nogYLB8zoWLHb3I9xXqlr4asbO5udTtS73F2SXdznAJzgDp1qjcSS3kreH7I8Yzdzf880P8A/23/Qc0mrmdSkpR99anF+DvEM81svmvuaM7Hz19j+Vei+IrFNe8OXNqvLNHuT/eXlf1FeEmNvC3iaWyc4t3baCe6HlT+Fe6eH7wSR+Q57UkKhLnpuEt0eNeC70+TLaNw0LBwD6Hg/rXv+lzia2VvavnbxDaXvhfxTPNbIfLlYunB2sr8kce9djofiPXrpRb20C2cZ6zS5Ygf7K8ZP14oi+hOHq8q9m90d545gS48K36t/DHvH1Ug/0ryHwdeR/YWt2YBo5NwGezf/AKq9avtLi8Qxrb3ks5g2gNGrbFfHdsDOfxArKPgHR42zb24XHckk/qabWty5U5+0U4nStq9hZaX519IFUqRg8luOgHevnzw8NR065kl+xzPDKu04U5HOR1r6KsdLFsiowBC9MjOKuzWEU5/eDNNrW5dSi5SUr7HPeGr4vbKHRo8/wsMH8cE12GeKpQ2MEP3Biro4pm5BPJJFEzxIZGAyFBAJ9snivJ/GmpeKNR09tNtdKmhik/1jllckDsApIH516/Ubxo4wwpNGdSnzq17Hy5oU1xosssN9BJGk235ip4K56/nXvnhm/trmzBhcMOmR61tyadayfeWmx6ZbwnMQ29+OKEraE0aTprlvoaORjIrnfFWpLpfh+7u84YRkL/vNwP1NdCFwu2vOfFPgvUdchKxalJtDbhFKAUz/AMBwfzzTY6zkovlWp554KtjHptzfN9+dxGp9l5P5k17ZoVuIrUN3NeXaVpGt6PHHpl/bFo0c7ZYjuXk/xDgj64r12wlRbcBvlx1zSWiFh48tNIk1K9h02wnv5zhIULn8BXz14WjfU9Uu/EF2MkFtuf78n+ArsvinrqJZR6HbuC8xDygdkXoD9T/Kq+h6e1pp1rYAfOw3yfVuf0qd3Yxk/aVVHojufDdoFUzkdapeK/Gj+Fr2CGW28+GZSdyttYEHkYIx+tdVbiKwsi8pCIi7mJ4AAGa+fdQuZvHXiUuCVs4e57Rg9fq1OTLxFVxVo7s9p0fxdZazbrcxxyQhjgCQYPHpgnI966pHDqGHevGYPDD32UsLia32jCMGJAx0yKp6D4u1mw1WTw/rTb5I2KBu+4e/cEdKL20Y/bOLUaiPdqKyNN1JLxOOta9UdAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUhoASuN8X+Lbbw1aYGJLqQfu4/6n2FdRefavs7/Ygpmxhd+dufU4rz+98B2F4Hn1J5Lq8l5aYnGD/sr0AHYUmY1ue1oGF4N11JrG4ubiTzL6eYmVm67cfLj26/jXrNg2+EPnOa+ZdV0fVvBuoqzZMbcpJ/C49D6Edx+Veu+EvFNvfQKA3IwGU9VNKL6Myw1W65JaM9M7V5Tb+I7VfFWsT3z4FoiQwDqcZO/aOpLNivU0dZF3LyDXzn4oFx4a8bSX+3Mc581fdX4YD3BBolfoViZuNmd6bCfxMBJrH7m0BylsPvsR0MjdvoPxrds9AhWRTCoRF6ADAFZnhrU7S7w6OHRuQf8AGu5ur6z0+1e6uZFjiQZJJpmsVFLmKOsyXlnotzJpoDTxxsUB9QK8U8K+M4rC1nstTYq8kpl80jO4t1BxzXp3h3UpLnTpdSlJxeTvJGrdo84X6cCq934B8PajI175GyR+SFJCk/SgxqRnJqpA4nV9NPjeM6hprLH9nHlxmXI83ux9Rg4x681NoHhrU9JmS4uJWllXhQGO1fp6mvQLDw59kwi/Ki8ADpXVx28cYAApcvUuNCKfO9zPtLd5oR9rUE9sjOKb/Y1r5nmYFbIGBgUVRtYhjhjiGEFTClooGFFRyyxwxtLKwRFBJYnAAHWvD/E/xhsUhms/Dis82dq3DAeX7kAnJ9sigD3SivlnSPi94is7kHVNt3CcArgIw+hHeva9M+IfhfUtKbVXuRbJGcSJLw6k9OBnOexGaAO5YhRuJwBUMVxDNnynV8ddpBx+VfJ/jD4i6r4huZILOQ29kpZUVDguvTLH3HauHs9U1LTmZ7C4kgL8MUYjP1oGfd9LXxB/wlfiT/oI3H/fZr2b4dfEma9nj0HX3UuQRFcMcFj2Vvf0NAj3mkwKQHNOoAjaNG+8M1WnsbW5ha3uEDo/UGrtJQB5NrvwytLpzdaVM0MoOQshLqf6j8zVy0im05ludbCWx3bCSw2E9iD2B7ZxXplQywxTo0Uyh0YYIYZBHuKVjKNKMbuOh4r8QvFkd3EugaRKJBJjzmQ5znogI/X8qfoWkHTrNLJR+/kw0xHqf4fwrW1X4exW2oR6xoKDMT72tycBv9w9j6Z4ro9J0821zumHJ5wetJLXUypU5c7nUNSIWui6dJd3TBEjUszHtj+tfPtit14i8RXGtIfJVZDKWIzj+6v5V1fxE8Qyapep4a0o7wrDzNvO5+y/h3961NI0lbO2j0y3wWHMjD+Jj1/AdqN2Zy/fVOVbIqhvFWmWz6jpkq3CRZZ43QA7R1IxXSeHPHsWsxETJ5UyY3qDkfUH0/lXQ6hPa+H9Bnup8AJGeD3JGAPxNeE+DbWQy3F6fuKuwH1Y/wD1qWzLlJwqqMXufTFvOlwgdD1qxXM+HPM+zfPXTVZ1hRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAIa53XNej0oR20AEt5ctshiz1J7n0Ud6Z4i8QxaJbgRo1xdSgiGFASzH1wM8DvXztJrms2niMaxqiOLlGyUkBXCkYwAegx0qXKxy18QoWR9Nw3LKqQysHkCjewGATjk4rRwK878Na3Bfn7QH3B/Xr9DXY6pq1lpFi9/eOFjQfiT2A9zVHRzK176GZ4tOijRZjrgBgxx67u233r5v8AI1bw/JDqPlPDHON0Zf8AiXPfHQnrz9RXrFtDd+JbtPEGvoY7ZDm0tD6dnYe/+eK62TRIdcgeLUU3RuPpj0I96lq+xyTpOr7607GL4U8WQ38IBOCOGU9VNdH4j8O2XiiwEMx2yLzHIOqn/A9xXg2u6LqngvVA8bFonJ8qQdGHdT7+1dfovjvUrwCws4Qsh+9KxyqD1x3PoKV+jFCupL2dVanMXXgzxdoc5NojSL2kgbr9RkEUsOg+INTmQ67JIY1P3GYsfy6CvfLK68+JIiTJgYLHufWtMWduedgzRyIuODitbs4/SbCdwiFdkUYAVR0AFdwiBFCjtQiKgwoxT6s6kuwUUtJmgYUVXkuI4+Ccn0qk95Ifu8VSg2RKpFGoSAOarvcwp1bJ9q4jxVr7aBo02qMhlZcKq543McDPsK+e7r4jeK7md5I7nyVboiKML9M81TiluJScvhPY/izq8I8NtZQzBJZJEzHuAYpzn5euK+aLe3lu7hLaAZeQ7V7cmu207wxe69ZyarqFyfMkBMbOdxOM8sew/wD11ydhc/2ZqUdyQJPIfJAIIOOODXN7aMuZU90VGXTqXNe0OTQ544XcSCRN2R69CPpmtbw/4SbWbb7bLMI4iSAAMtkVX1DUrPX7qe7vpWtxHHiCPG7Jx0z7mudju7qFGjhlZVf7wBIB71kvaSha9mGrRvzRaLperG1lP2y3ACyMOCrZ5wR1xWRdDT21J1tWZbQv8rEZIX1wau6BpUOsX/2aeXygFLe7ew/rWdqEENrezW9u/mRoxVW9QO9VHRuN3ew126nUa9oGmabpUF3Zz+a0jcEn76kZ4HtXP2tpc213ZTToVSZ0eM8cjcOa2vE2qafqMFjFp/SCMhhjbgnHH6dqtXHhq0Tw+usx3EhIjDBT0BPb2rOnUcIr2nUlNpan13DcwuqgNzgVZBB6Gviyx8aeJtPthZ2l44jUkgEBjz7kZrp/D3xP1yx1BX1eZrm2b5XGACv+0Menp3ruSQ/e6n1dRWFYaxDeW6XVs6ywyAFWU8EVqx3MchwDg+lDi0JTT0LNJijNFSWGKwtZ0Kz1mHZNujkUEJJGSrLn0IrdooaE4pqzPBbXwdfeHNa8yYGeKQFYZlBOGPZh1BI79K9K0CyCEvKPmFdaVBFcV4l0PWrmGWTQbxoHdcNEfut2+U9VNJK2xioKlF8qPNfHGtzeJNaTw7pZ3RRPtJHQv3P0X1rp9K0uKFIdMsxlI/vH+8x6k/WuP8L6VNpst0l3GY7yPCFG6qp7j1B9RXWw+MND0C7Fnd73k/5aNGMhD6Edc/SpXdmNFpfvam7Ol1nWr3w59mtrTT3uxP8AKGQ4Ab+6eD/hUdx42XTJY49ctHtRJwJFYSID6EjBBrc0/wAR6Nqo/wBCuEkPdRww+oPI/KuT+Ik+m2/h+WOTaZZyBGO+RySPpTbNakmouakd7bala3Kq8ThlcZBByCD3BrQHPNeEeDprqHRYXckAyN5ef7nHT2zmvbLJzJbqzd6aNac+aKky5RRRTLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKQ0tFAFL7Fbi4e6CDznAUv3wO2fSud1/wAJWOv2rRXPEvJSQdVP+HtXXUGgmUFJWZ8qsureCtXNtdKcZycfddexU/5967HTbpvE94mp6w261tziC3zkFh3YetereI/Dll4jsTa3Qw45jkA5U/4etfO00Gq+DNWNtdL8uc8fdkXsR/nio2PPcXRklLWJ9CWdq14/nSfd7V0qIEUKvauE8MeI7a+t02MCD+YPoa7AahaG6FmsgM23fsHJC9Mn0/HrVI9BSVk0cT45tX11YPDlmA08jiZ2PSKNeNx+p4HrVCy8K21iUs7RflX7zd2PcmvSxDCWaRVAZ8bmA5OOmT7UsVvHGcgc0WJVJc3O9yvY2SWkYUDmr9LRTNBKKazBRuY4FZk94W+WPgetVGLZEpqO5dluEj4PJ9BWdLcSSHrgelV+ScmlreNNI5pVWxO9GaKKsyPI/i87jSLRAThpzn3wteBxwSyq7xIWWMbnKjO0ep9q+g/irfaYmjJp8+Gu3cPCO6gHk/THFeEadqU2mymRAHjdSskZ6Op7GuWu30O2i3y6Ha6Cmr3WhPHZXkaRKGDKyncvGeD6GuOXUIDpH9mtAPMWTesg/LB9at6hox0uxiuZLlDJOP8AVKckA88mufFcdKmm3IqK6gKWilrqLE5zWxoR0r7eq6upMLcZzgAnoT7Vj0VM48yaB6qx7Nd+F/Di2ckpURKFJ8zcePQ8nmvPNP0a91GxvJLScGCBslCSN5GTnHbisaS+vJLZLOSZ2hT7qE/KPpV/SNam0lbiNFDpcJsYHjnBwf1rjhQqwi/ev6mahJdS/ot34bitimr27SSBshl5BB7Yz2rm5/KMzmAYjJO0H07VpRakP7KfSpIVclw8b4+ZWzz9c1SubO6s3Ed3E0TMMgMMZFb01aTb6+ZSWp638HpZWvL+MsxjESELk4BLHt0Fe749K8o+E1xbPo88EMDo6yZklP3XJ6AH1A7V6vXow2OSr8RZiupI+vIrSiuI5enX0rEoyQc0pU0whVaOizRWZDebcLJ09a0VYMMryK55Ra3OqM1JaD6aRmnUUiilNZ28riV0UuBgMRzj6183aZpv2PxZPZ6uuJkZ2QP/ABsTkEZ656ivpw1k6loumasgXULdJtv3Sw5H0PWk1c56tHmaa6HlmoSaNYWTahqyB5TkRKPlct7EYIA9a4LT7K/8SXP27UXdreMlQWJPH9xc+nc1NqmkSjxc2l34aGEyERAkkGP+HaT64/OvUNJsEuJFt1QJFENqqBwAKndnPGDrTvJWSLOk6Y1w6YXbFGAFUcAAdq9AjMURWAMN2MgZ5wO9VXez0m0ae4dYooxlmbgCvn7xT4puPEGuwS6H5kf2YFYmBwxJOSfYcd6pySOmrWjTSR9JZzS15joOuao6Rx6g6ySj77J0/wD1+tekRSeYgb1pp3NYyurk9FFFBQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUU3PNADqKKKACiiigBDXO+I/D1l4i09rW6GGHMb91b1/xroqqXv2n7M4swDKRhN3QH1P0oJnFNWZ8pWNlrEGpy2Fi7xywsySMhwBtOMmvZfC9s9pCbeAEtI26WU8s7epJ/St+z8N22l2Rtof3ksp3zSt96Rz1J/oK6KwsI7VAAOalRsYYfDqnuWreMxoNx5qxRRVHSFRSzJEuWP0ps0yxLk9e1ee+IPG2h6K2L2cPLjIij+ZuuPoD9auMb6sznO2iOulmeU88D0rzrxZ49s/DMosliM9yQG25woBz1Prx0xWRN8WtDWJjDBMz4+UEDBPbPNeD6pqFxq2oTaldY8yZtxx0Ht+FaSmkrRM403J3ketn4xS/9A9f++//AK1d54b8eaR4gRkz9mnjTe6SEAY7lT3Ar5ZrWtdB1a+i862tmdCcZxj+dZOvy6yZcqMT6fXxr4Vdwi6jCSxwOT1PviunBDDI5r4pngmt5GhuFKMpwQ1eheH/AIl6rolgunzRC6ROIy5wVX+7n0rSNVMzlQ0vFm78W7C8e+tr9ImaBYirOoyAc559Pxrxqvo9Pif4auNNeS6VwzDY9uV3bgw5HoR9fyr591Ga1ub6aeyh+zwuxKRg52j0qZpXua0m7WaKeKMUUtZmxraVol7rBkFnt/dgZ3HHWk1XRb7RnRLwD5xkEHI+mfWrHh3WI9Fv/tUqsyspUhcZ5+tM1zXbrW7jfL8sSn93GOgH9TXPer7W32SPe5vIg0rSLvWJXhs9uUG47jjiqd3bS2V1JaTY3xMVbHrUlhqF5ps/2izkMb42+uQfUdKhuLia7ne5uDukkO5j71oufmd9h63Ia6zzdAPhgwKdt5uDEHOWYcdemME1ydJinUhzW1G1ct2NxHa3kVxLGJVRgSp7gV0/inxFaa5Dbx2yMhiZmO7HcAdq42lqZUYuSm+gnFXueqfCi71VdZeztwXsmQtMOyHHyt9SePevoevL/hRHYJoEjW8ged5S0y9CvZR9MdDVzx142/4RyJbPT9kl3KDkE/6sdiR7+ld0HaN2clRc07I9Eo5r5Ns/G3ieyuTdJfSSM2QVlO9ef9k8Cu1j+LWrRWypPZo8m37+SoY+uMVKqxuN0GtD32sWbxl4f0q6azvL6JJE+8hPI/LvXz3J8R/GMsL/AL9VUjG5YgMfRvWs1/CmsT2SanEROZhvIz83zc5JPWsqmJgtGOFPlerPqGLx94QlZUTUodzEAAkjk+5GK6yGeG4QSwOsinoynI/MV8DnIOD+Ndz4I8a3nhO9CtukspT+9i+v8S+4/Wp31Oqx9i0hFMjcSIsi9GAI/GpKBGVqOk2GqIqX0Qk2EMp6MpHcHqK4SbxXoeiNKboPFdREg25X5s9iD0wexzXpxrzvx54STXLUX1smbq3HQdXTqV+vpSfkY1eZK9Pc8qv9T17xzeEOfKtI24X+BPr/AHmrrdI8J2AAihgEh6M7jJP58Ct6x0m2KQfYwBbMoKAdMH+vrXoNnaRW0YCCko9WRSoJe9PVngWveGNa0bXEl8P28uxkVg0QO0NzkH24HFepaRqF6JFhuQQ2Bu+veu3IyK8613xHY6J4jsbPcMShhOv93djY355/Ci1hxgqTcr7nowORmnVlW+oRyymIEcVqCqOgWiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAErx/4ia9q+k6rZLpEro2xmKAbg3Pde/SvYKge3hd/NZF3427sc49M+lJmdWDlGydjxnSfiluYRavH5bdC6fd/LqK9U0/W7DUohNbSK6nuDXLeJPB/h66tpr7UB5BjUu0ycEAc89jXgVj/a1rIbzR/OVAThlBwQPUdDUttHJKtUovlnqfXwIIyKWvBNF+JdzbuLfWIzkcF1GPzWvW9K8R6bq0QktZVcfXn8R2qlJM6adeE9joaQjNUob+2muJbaNsvCFL+g3cj9KuKwYZFM2TDA9KdRRQAhqKWVYl3H8BTnYIpY9BWNNKZXyenarhG7M6k+VHK+M/EI0PRpr5j+9f93EORlj9Pbmvkl2aRi7kszHJJOck+te+fFy7tW0m3shKhmWcMYwRuAKnBI9K8EQqGBcZUHkZxkUVNHYKK0uX9OtLW4LSX04ghTAOPmck9gv+cV31lceDbS3wkDSr1LyRF8/j6Vz2o3tq2lJBbaWbeMOrCV+dw643Yzz9atXPjadrQWlhbRwLtKnuAMY4HH615tWM6vf7wknI6iz1HwZdTeVHFChxnLxhRx7mpbvxRLsn/si0a5S3GDLnCcdceuB6V5nbppCaRNJdFmu5DtiUcBcYOT9eazImuGYQwliWOAqk8k8dKzjgot3b+8SpK9z0jTLaDxfM1/q7rlVKRwI2CoB6nvVXxSfD9nYjT7CKIz7l+ZACVCnnJ65PSuJurG900xm4UxNKu5RnBxnHPpVLk8mto4b3lJS07FKnre4mBRS0V2molSvBPGoeWNkB6EggVEa6e/8AFWoalZmwnjiKMAMhTkY6Y5rObkmrITv0I518NnR08jzPt+1c9cbu/tVe28O6zdRCeG2YqehPH8+a0NGu49EDT32mtK2eJGyMfgRj8etX9S8dX1wuzT0+zDHLHls+3YflXK5VU+WmrruzO7T0ONS3b7ULaZWQ7trAAlh68V0lz4ZD6e2oaVI86xsQ6uhRsDuB3qvouuXdrqr3rxG7km+9x8/1BA4Ndk3jtIpRHd2ckWeuTzg98YFKtUrKSUEKUpX0PKfrSqGdgiAsT0A5zXrk3hTS9WuINSt1MMMoLyJyC2emB/DW75egaMIo3WGAgfIWADce55/GplmMVpGLbB1keGm0u1UsYZAB1JU/4VFFG80giiGWPQZr1fWdf1vTxJMltHJaMR5cmSw2n1x61yV/4h03ULPypNORJhkq6HbgnvwMn6VrTrzl9n8RqUnujG0vWNS0K7+16bK0MuCpx0I9CDwfbI4NVZpbzUrmS5l3zzSHc5xuOT64qocnmtfRtautEnee1Ct5i7WDdPb8q6ptpaGjXVHQ6LdeGtNsWe9iNxdt1Rkzgj+EZ4FdBJf395AJ9TsbeKyB4WY4cgj+HPQ/lXlk88txO9xM2XdixPua2dKm0do5/wC3PMdgv7rBOM4NcdTDfbe5k4dWbmpTnWYU0Xw3AxtoPmPbcffJ/nTG8Sahp+lzaDeR4mVfKDZ+6hHf8OlYGk67f6KZBaEYkGCGGRnsR7inWK6XdtLNrNzLHIzZBVd2c9STT9ilpJaL7x8ttxTpMaaINWaYb2k2LH349axeO9WLsWyXDpZuzwg/KWGCR71XrqgnbVmiR9zaHqVpq2lwXtjIJInQYI7EDkH0IrXrxv4Seba+G90ilVeZ2GeMjgZHtmvYkYMAw6GtHFohSTdh1IRmlrM1LV9N0lFk1GdIVY4BY9TSG2luWzbRcBVAA7CpwMDHpUKXEThSjAhhkEdwazdb1m00LT5NQvGwqjgd2Y9AKBOSSuzJ8XeJ7fw3p7SZDXEgIiTuT6n2FeG6Xolxrry6zrDviYkjH3nb19gKkt4r3xnq8mr6mSIFIBGeAByI1/r+depafaROwln2xRRgAZwoAHTrUbu7OOK9tLmnsh3h3Tr63RDK5fbwGPUgdM++K9GjztGa8117xvpWkTWcNhcLKRMPOVMEeWQQcn1Bxiu1t9Vt55AI2DBgCCO4q7nXCcX7sehs0Umc0tBYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRSUAcd4tgXUVstEclY7y4AkwcZRAXI/HAFTmwglkS2hQJFGAqqoAAHpiqHjyO7i0yLWLDmbT5VmA65UcN+GDz7VT0Lxfpmqss0ThHI+aNjyD/Ue9JsxUoqbT3NXUvBeiarDsuoQHA4dflYfQ/wCNeO6v4J1jQtRWPSJXl3IZEKna+FPI464z+NfRazRMnmAjHXNec3mv2uoeMbOxsWEi2qSmV15HIxjNKSTMq9KnK3cwPCE2pW1m5ug5luJSzl87sj5ec/SvYbEN5C7+prGsY4LiZiACAa6JQFGB0FUkdEI8sVEfSUtVbqbyozjqeBTSuU3bUp3c+9vLXoKpjrRSV1RVlY4ZSu7nyB4nZpPEN+zksfPkGScnhjin6NpFtfQTXt7cCCCAgP8A3zkdh+lem+Ofh7fXOoS6xoaB1lG+SIH5g/cr656/WvFpopoJGgmVo3U4ZTwQR2NclWEtkdsXdaFi4ubm8kWJpHlVcJGG7KOgrQ1+2tLO8S3tQBtiTzACT8+Pm61VvdTe+it42jRDAm3cowW9M1mnJOTyayjF3TehSTFFLyDkHBpKWtShSzNy7Fj702jPNFHoBNLbXEKq80bIr8qWBAP0qKtG51S+vraCynbesHEYwM89s966PV/Dtro+iJcSMXupGXIJACg9QB/M1i6vK0p7slyta5xdOjkkhlWaI7XQ5B9CKZRWzKOiu/FWs3loLOaRduMMQoDMP9o1zvWitD+yr86d/aqpm33FSwx1HXI64rOKhBWWgkktirbXM9nMLi2cxyL0YdRT7y9u7+bz7yRpXwBub0HQcVVFKOmaqyvcLdTXsNY1C122wu5YYC2WCHp64zVvWH0R4A1lPNc3DOGZ5ey4OR+ZrnaMVDox5uZC5Ve5ettTvrNHigkIjkGHQ8qR06VQxS0VoopbDOg0Lw/LrLM5lSGKMgMSefoB9Ky7+GC2vZYLd/MjjYqreoFVNzDoaTPrUqMuZtvQVncvabYS6nepZwlVLZ+ZjgADrTtV019KvGspHWQqAdydOaamnX7Wb6gkTeSh5fHHP9KokljknJpK7ldPQd7hijBFdf4Y8QWmlLJBqEZeNvmUgBip+h7GofEur2Ws3MI0+IIFGMldrEk+xxis/az5+Vx07kczvaxl21tp0+nzSyTmO6j+ZUIG1h6A9c1lDrmvQJvBAtdImvJ58zxr5gC/cwBkj1P1rz76VVGpGbbi7lRd9j6w8CceENN/645/U13VnNtPlnoelfPXw08YSQzR+G785jc4t2PVT12fQ9q93yevSu9WlGxySvCVzoa4Lxv4Ql8URwNazCKWDdjdnaQ2PTvxXa20vmpz1HWrNczXQ6JRU42Z5XHbeMbZ44z9mHlqF3De2cDHTiodW8Kal4jkjl1m/JEYwscMe1B78k8+9esFVPUUmxR2pWIdGLXKzyiHwVLHElotxOYU6KGCD3ztA6+tbcHgnSVUGW1EresjM/8A6Ea74ADpS0WRSpQWljjv+ES0pkMYtIApHIEa1NYeHY9ORI4GYqhO0HnA9PoO1dXRTsUopbIbGCFANPoooKCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBK5fxbrs3h3STqcESylZEUqxIGGOD0rqMVj63o1rrtg2nXpYROysdpwTtOevvihkT5uV8u5wth8U9GucLdxvaseu75l/Mf4V3Vjrmmaiga0nSTP8AdOa4nUfhvolyQttEYABgFDz+Ocg1xN98Ndb09vN0m4EgHIGSj/mODU3kjm568PiVz35hHKhRgGUjBHrmvEfEvwzuY7hr3w6QY2OfJJ2lT/sn09qw4vEvjbw4wjvkeRB1EoJ/Jh/9euy0z4q6dOAmpQvA3cj5l/Mcj8qV09yJ1aVT3Z6HnD6H4w/49plmCdCGkO3+ddj4a8PT6YrbRmaXhm7Aegru5vFmhTpEti6XE9w6oiA+p5J7gAZNdRD9m34jA/Cmoo0o0KcXzRdyHSbI2sI3/eNbFIKWqOsaTisS4l82QnsOlaV3JsjwOrcVkYrakupz15fZEpaMUVscwleXePvBFjqVvPrts3k3ca73LH5HCjofQ47969Sr53+KGp6uuuPp0krpaGNCkYOFYHqSO/PrUVNjWjfmPKhS1JFFJPII4FLuegAyat3mlajYANdwPGD0JHHFcjnFO1ztuXLbTLS50ea/W4Cz2+S0RH3gcAYrDo609EeR1jQbmY4AHc0opq7bBIsxRvdxlUXdKgLdslR1+uP5VUrWTT9X0+Rb0wOnlMG3EZFJrFskF15kIxHMokQHqA3Y/jUxqLmsmaOLtdmV71LLPNPtMzs+0BRuOcAdqiorWyepAUUVLBbz3Ugit0aRycAKMmk3ZXERVOLu6FubRZWEJOSmTtz9K6CfwhqttYtf3BjjVV3FWb5h7dMZrmBUQnCfw6iTT2LFlJbQ3Ucl5H5sQbLIDgkV6Re6r4YXQHNjDHmQkLEV5D+pHt65rzIrH5O/d8+7G3H8OOufrxUdRUoKo07vQUoXYvWlpKK3LCipbdPMmVTyM5P060yQqXYoMKTkD0pX1sB1un+HIrrw7carMxWRMtHg8EL1yPeue0y4tbW9jnvYRPEp+ZD3Hr9R1qEXd0sBtllYRf3MnH5VXrKMJaqb3JUd0zstf8VtqEP2DT1MNsQAwIGW9vYVxuKMUVVOlGCtEFGysjpbTw1Pe6M+rwSAlM/utvJx15z6e1czXSQ+KNSttMGmW+1FGQWAGSDxj/6/WucFTS9pd84Rv1Lp1LUGh+ztcSGPG3YWOMemPSqaI0jCOMFmY4AHJJNJXoPwxtln8UxvJHvWKN3BIyFbjB9j6VtGC2SCT5Vc6b4b+EtTtdV/tTVLUxIkf7vzBg7m7gewr3WkFLXXGKSscM58zuWLaTy5Oeh61siuerYtZPMiGeo4NZVY9TajLoWqKKKxOgKKKbmgB1FZkurafFdJZNKvnOcBAcn8QOlX1dWzg5oEmmPozXJ+I/GOk+GwEuy0kzDKxR8tj1OcACuPtfi1pksojurWWFCcBwQ/5gY/SlzIylXpxdmz1yisXT9bsNRjWW2cMrcgitkEEZFO5qnfYdRRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAaarT3VtAM3EiJn+8QP51V1jUE0rS7jUHGRDGWA9SOg/E8V8761oPia7h/tzW3CmZlCxsxLfOwAAXGB1pNmFas4aJXPo54rS6X5grqw+oIrkNV+H+gallxCInP8Ufyn9OP0puim6SSOBshUAUfQDFaPiq9utIs49bt2JS1YedH2eNiAfxHUUmu5UlFxvJHl9h4MudJ8RTJE/mJbxh0Y9fnyMH3HNeraDBKql5jk+9W4bq2uGEseCsyqysO64yP0rXhiWIfL3ppW2CjTjBWiT0hoprttUsewpmrMq6k3ybf7vH41WpCxYknvS11xVkcEnd3EJwMmvM9U+KGi6bqp09Y5LiNOJJoyMBvQA/eA7nP0zU/xM1h9L0DyLeRoprpwi7eu0ctz24r5o/nWdSpym1Kkmrs+07O8ttQto7uzcSRSDKsOhFfOPjzXU8Sa2LG2tgjWzmFZSSXcZxggcYzzWfo2l+MLdomsGkt0YHDFsKAw64z3+lb1jox8LQXOt6m6zTKMJtyRk9zkZyTXFXxsLcsXqNRUHoywtndeG7YQaTYm4ndQXnJG3PcdjXM61rniZCovkFskikBAAQfXqTVu+m1K60t9T1W+EUUwzFDFyS3Yew9f1rgnkkfHmMWx6nNcmHo8z5p6s0hG+rGYoyQcjrRR1r0NDY0rXV9RtM+TM2DyQTkHH1zW9qNyuuaN/aDgLPbPtcKP4T0rkK6bwtOhvJNOnP7q6Qpt9T2/TNc1enGK9olqjWnJv3Wc5BDJPMsEQy7nAFRkFWKnscflXVabZnTddkM3+rtFd2b/ZxgEfnXKH71aQq8z02JlCy1FrotI8SXWiwGG2hiYs24swO76ZB7VztFXOEZq0tjNq+jN7VvEWpaxlbh9sXGI14Xj9awqdIkkTlJFKsOxGDTc04QjFWitAStoJgk4HP0rWk0HWIYGupbZ1jUbixxgCs2KRoZkmX7yMGGfUc102o+L9T1K0azkVEV+CVGDj061nUdS65EJ3vocrVqK2MtpNcKCTEUz7K2R/PFVK6vS9IuRaz3F+TBavHkk4y2DkYz9KdWooK9zWEbsq2mn28Fgb7UpTF5ykQqoyx9T7DjFYcgh3DyN2MfxgZ/TtWhq2pf2lMjInlxxKERfYVTtEtXuUS8do4SfmZRkgfSlTUkuaW4Ta2RXzV+00u/vonmtIjKsf3tuCR36V02s6h4e/shNM0eMvJkEyFcHj3PJJrlbPULzT2drSQxFxtbHp6URqSnG6VjFNvYqUUcnnrXpfw98HR69cNqWogm0t2ACYP7xvr6Dv8AlW8U2OUuVXZ5pWlo+mTazqlvpkIO6dwpIxkL/EeeOBk19U6n4V0HVYfJu7SPAztKDaw4xwRzWf4b8EaT4Zkee13SzPx5kmCQPQY6e9aKk76mPt1Y5P8A4U/o/wDz/T/98rXoWi+H9K8P25g0yIRhsbmPLNgdyea2cgdTRuHrWqilsc8pye44UUmaWqICrVm+2XaehqrSqxVgw7UpK6Kg7PQ6CimowZQR3GadXId4V5l8RNQ1SH7BpWkyNHLeyMpKdcDAx9MmvTa4LxXEsetaJqUg/dxTvGx9DIvy/qKT2MqybjZFLSdNj0dRZWvzzHmWZuWdu/Pp6V2yAWNo9xOeEUsT9BWdZxKt6xbrmsP4i6umm+HZbdWxLdfukHfB+8fwFGyCVqcNDweeW58Ta680jEtcSE567UH+Ar0zR/DlnMRBFCuwcEkZJ+privCFtjz70jnAjX8eT/SvcNDWCxsmu7lljQDJZjgD86mKOXCUly+0n1Oah0hfD2vQ6fA22C/R2Reyyx8kD2I/WvQ9PnLDy36ivJ7vxJHr/jXThYZa1s2c+ZjhiVOT9Owr0XSpvOumK9M1S1OijJO6Wx1FFFFM3CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAOe8T28tzoV0kC73VRIq/wB4oQ2PxxiuQvNV07xC+lvaSBkkuFkdf4l8pSxDD64r04gEYNeMeJ/h7epdvq3hptrsSzRA7Tk9dp6c+lKRzVuZaxVz0u2SNrjcmOK4L4neILaHTTokDh5piDIAfuoDnn6mvOHu/HdsDbyfa0PT7p/mBS6V4avri5F5qik87trHLMf9qpvfRGEq8qi5IRPTtBkli0/Trdz86Qpu/LNenRZ8sZ9K4rRNMlaX7RMMV3A4GBVo7oqySFqpeNtix68VbrMv2+ZVH1qoK7FUdolDFcH4n+IGl+G7lbEIbqfGXVGA2D3JzyfT0rsdQvBp9hPeld4gjZ8ZxnaM4r40uJmuLiS4fOZGZjnnqc1tUnbY56VNS3PSfFnjlvF1nHpdhZMmH3tk72JHTbgce9c9pF1YaOh862kuNQY7VjdcKo7Edck/nWZ4e1KDSdTS9nBZVDD5evI4p82rX1/rZ1e3T98DuVQM4VBx9eOtefWcpy5ZLQ6OW3umg/iTUbmeV7y8ktdowscad/T2565rDutZ1S+i8i7uHdM52k8e1Vbu5lvbmS7uDueQ5Jxiq9VCjGOtilFIcWYgKScDoPTNJWhpul3mrzNb2QBdV3HcQvH+TS6npk+lXAtbkqZNoYhedue2atTinyp6lcy2Os0PxJotpYC11C1y8Y4cKG3Hrz6VxV1MlxdS3CJ5auxYL6ZPSq9FTCjGEnJdRKCTujV0zRdR1ZiLFAwQgMSwGM/Xk06/s7nQNSEayq0keGDIe/v6fSs+3ubi0k862do3HdTg1DI7yuZJCWZuST3ocZcz5noNXvc9Rlu4dY0C4mgUNOYSrhR82R29cV5YRzWnpGpPpV4tyuSo4dR3FdL4k0m3a2XWrAYSTBYAcc9/b3rkpJUJ8j2Z0zvUjfscRVywuUs76G6kTzFjcMV9RVSkrvaTVmczVzX17Uo9W1OS9iQorYAB6kAYyfc1kVJAqtMit0LAH86fNGRdSQxj/loVUfiQKmKUVyoaVkQUVf1HTbvS5VgvAAzqHGCGGDx2+lVIYzNKkKnBdgufrT5lbmBanQ+HtOjlkbUr3aLa35O7nJ+lRa7rsmqyiOPKQIflX19z/nit7xO403TrbSbYbUYZJHfb/iea4GuSjH2svbS+RvN8vuISloortMCSGZoJkmTGUYMM9Mg5p91cNd3Mly4CtIxYheBz6VB1opW1uKwV0+h+MNd0AJFZTZhRi3lMMqc9c1zsEixTpI6CRVYEqehA7fjV3Vrq2vb1rq1i8lXAynocc49qXM1K1geujPcNF+K+lS23/E7RoJlOP3Sl1Yeo7j6Gud1/4p314rw6BEYI16zMMvjPBGOFzXC2unaBNpRmlvhFd4JCMDjI6DGOc+tXPDNxo0FhfJqUqxNKmwd2Kkc4GOuamWKdnZGPJFapGRe+INd1WZXu7qWRwNq4JHf0FQS3GtWbK08lxETypZmHT61JoupxaReG7aAXBUYTccYPrx7V00E93411SNblVjt7b5mUeh7Z75qKleUXdrTuW3bpoWNF+JevWE4GoP8Aa4GIDB+GA9j/AI19DS6pp1vbJeXFxHHDIAVdmAU56YOR1r5O8QaYmkam9pE+9MBl9QG7H3FO0nSdR15/s0UnyQgffbIUdsD/AAreGJXLzdDOVOMtT6ztL+x1BDLYzxzqDgmNgwz+Bq3Xx7p2qan4cv2ezlaKSN9sgB4baeQfyr6t0TV7fXdLh1S1yFmH3T1Vhww/A9+9dNOpzIxqU+U620bdEM9uKt1mWDcsn41p1hNWZ003eIlZWsaXBq+ny2NxwHHBHVSOhH0NatBqWU1dWZ4NqHiXxX4Ym+yanbpKU4SchsOB0ORxmuA1LUtY8UXwmucyPjCqowqj29BX1hPBDNGUnVWX0YZH61wV9feC7CYwzXcEbd1TnH12g1Diziq4dt2lPQ5Lw/pDRRRWiDO05Yjux6162ulWc9olveRLKqncAwyM/SsvR77w9cLnTbmKbHXaeR9R1rp0dGHymqR1wUeW0djLfSbfGyFFjX0UAfyq1aWMVr9wc1epaZaVtgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiikNAHK+K/E0PhiwS7eMyvI+xFBwM4JyT6DFQ6H4utNasI7xVMTMSCjc4I68960dej0G5tks9eeIRysNglYLlu23kc1Qi8PWNv5cNmojjToopamS5uffQXWfGWi6FcR22otIhkXepCFhjp1FVIviH4Sm6XgXP8AfRx/MVS8Y+D5fET2KwsEETESueoQjPHqc/zrlZfhpZtKY4mkAHQk0ncylKtzNRWh6GPEfhW8wFvrck9i4H88VTk1fRhqlnp+nyRTNOzF9hDbVVSc8eprgZfhYf4J3H1ANUtP8I6hoWvxqG3hoXZWAx0wDn86Lsn2la6Uke7280bsUj6D0q5XMaAkqqfN6109UdgVkXZzNj0ArXrEuDmZj71pS3Maz90qzRRzxtDMoZHBVlPQg14B4z+HP9lQSatorM8Cnc8TdUHqD3A/SvoOqGp2Q1HT59PZignQpu9Mitpq6MKc3Fnxl0pRxyK6/VvAniXShcTS2xe3tzzMpGCv94DOf04rj65mmtzuTT2Cu08MeGYdWglvL4skSnamOMnuc+grizVlL28jhNvHNIsRzlQxA568e9Y1YzcbQdhSTexN5smmagz2UuTE5Cup4IB/rVe7upr25e6uDl5DkmpNPsvt95HaeYsW84LucAfnSX1slpeS20cglWNsBx0OO9NWUrdR6XK1JUkTRrKplG5M/MPUe1XdRtYreVXtmLwSjcjfzB9x3qnNJ2Ktpczq3NP164sV8p445kAwA6jj8aw66fTNAW80e71Sd/LEKkx8jkryc/yrOtyW98FPk1NO28WWJUi8sl3dvLAx+ta/2rTNU0afTtIYK3lkiM5BHfv/AEry2tHSbxbG+juG+7yrewYYJ/DrXNUwULc0Lm8a8tmQWSW8l3DHdtsiZwHb0Xua1vEWjLo14IopBJFINyc/MB6Gse7gFrdSW6tvEbFQw7gdDULs8jF3JZm5JJyTXUlJtSTOdrUtWMQlulycBcv9dozj8aIra71CdxaxNK5JchBk8nNXwv2DS97qRNd/dzwRGO//AAKoNJ1W60i6F3a4JIwQ3II9KXNJ3lEc1ZW6kF5b39syQ36PGVXCLICOM9s9s1p+Gbb7Tq8QZN6Jlm9sdCfxp2veIptdWJZolj8onBB65+v0q/oRbSdOuNZlGN48uJSPvH1rGpKXsrNasqgm3dm3rdhpkt015qt3tQAIqKeVPfgZPP0rmZJvDVo7/ZopLogfKXOEP8jXOzSvPM80nLOxY/U1csdLvtSErWabxCu9vp7e9Knh3CK55FzrJvRFGRg8hZRtBOcDtXcrqHh7TtD2WqLNeTx7H4OVJ6kk8ce1cKRg4PBFKqs5CIMk8ACt6lNSSu9jna5hoNXtPtUuZ/37eXCg3SP1wo/qeg963Bomm2PlNq12ELD5okGWBx0OOlTTaxo9rZtp9ha+au4Nuk/iI7+uRWcq/N7tNNm6p21kc89rLcSPNZRN5O4hSeOPcmqRGDjOcdxUs9zNcvvmYn0HYewHaoR0z2reCaWpDtuiWGCacsIEZ9gLNtGSAO5x2qI+9a+i6xLol2buJA5KlcN05Pt9KppBdaldMtrEXklYkKg9ecUOTTfNsZ3NrSrDQJ7N21O88idiQgGePc8d6p6PrM+hXbzQASKwKkHIB9D61lzwTWszW9wpSRDhlPUVGFZuFBOOeKj2aafM7pisupuabrZt9XfU76MXHm7t4OP4vTNU3a8tZhfwI9qsxLRFcgbc9j3FZ1dLqmvrqGkWmmrEEaAZZgMAkcDApOFmuVXBrsc3I7uzOxy7Ekn1Jr7D0CCO20KxiiQIBbxnaBjBKgn8c9a+fPAfhCTxDcm/lkMUNo6nIGdzA5wO3bmvprp1rupRsjCvJfCi3ZHE2PUVsVh2xxOtbdRVXvFUfhFpDS0h6VmbHh3xI8VXf2v/AIR3TmKgAecVPLFuij2x1965DT/B8sm03rFXb/lmnUZ9TXTS6b5nxIuVuRkKGnQHvhRt/wA+1egaFYrLO0sgyQahK+5wQoqrJyqHD23w7kXFxZzSQTL91s/zrstDu9TgaSz1DHn25CvjowIyrD613h2RqT0AryLS/EsereNL5oP+PcWxQH18thg/mTTtY3tClJcp65DIJEDVNWHo9yJ1YCtyqOgKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigApDS0hoA8Q8S6PdeJvGctrIxS2s4kLn0U9h7sa7vRluWlCjPlxgKM+gqXXILywnfWdPg+0b0CXEQ4dlXJVl9SMnjuK5ax+JHh+DKSLNGR1BTJHtxU6I5ouFNtyep6BJrNjDqsejSMftEqGRRg42r156VpI0TH5cZrwzUPG2jTeK7TWYfMMMUEkb/LzlgccVr2nxM0S3djIkxz/sj/GhSQRxUNbtHsNVX+ymdUbaZdpxnG7b398V5qfizog+7BOfwH+NUtH8axa34ke5WMxRR2xVQxySSwOeKfMth/WYNpRdz1uGFIyStWKydNuvtKlh0rWpnQJWFN/rX+prd7V53411GbStAvry3HzgFVPIxuOM5HcVrSdrmNaN7Il1jxNoehELqd0sTk42D5n9eVHI/KuVv/ij4ZtQn2YyXRb7wRdu367sfpXgNnpup6009xFumdBudmOWb8T1NT6PHoQLPrLyAg4CIOo9c9selZ1MTa9ugvZRW56L4p+Jlnq2jS6dpsUsTzYVmk242d+hPWvHiCp2sMH0NdItra32vxx+H0zH8rAS9MqMnPtWn4v07VVVNS1FojkiMCMEds/jWDxN5qL6lw5Y6I4einxFVkVnGQCCfpWnrJ0x70y6TnynAJBGArdwPatHLW1jW/QyaKKKoANbGkT2xZtOvl3Q3BABz9xuzD+tY9HfNROPMrFJ2Z0d54X1W1JaOPzoxk7k54Ht9K58vMimEllUkEryAfwrqRrtxHNYXm5iFTZIv94A4P6V2mox6RqF0unXq5mZNyHocegP9K4XiZ07KornR7GMvhZ514ftNMvNQEWqy+XFtJGTtBPpntVvxLp+kWTxHSZhIrghgGDYx7irOq+Eri1ja4s282NeSv8AEB/WuPxjgVtTkqsueEtOxzzpSjLUu380V1cG4jBBcAsD2bGDj271q+HtF/ta5JmJEUeN2Op9q52vVLKzTT/DW2WQ27Om93HJBP8A9ali6rpwUY7s2ow5ndnF+IYtRbUHmu4WRTwnBK7F4BB561gZrUu5LVIwtlczSbuGDcDH5nNVLS4S2kMxQMwHy/7Ldj+FbUbqBnNLmNu2sLDT4lutbLb3G6OBfvY9W9M+9VNY1mbVJAoHlwJwiDoKzYorq/uQkYaWaU/Uk1f1XRrnRxCt46ebKpYoDkqPf61KhHnTm9QdS3uoysiug0LxDNoaXCRIH85Rgnsw6fhz0rnqVVZ2CICWJwAK1nCMlaWxm1fQe7S3Exc/NJI2eO5Nd3ZaBeabY/bIIvNvXwFBxiMHqfqKittPTw5YnVbwBrk8Roeik/1rlrzV9QvuLiZmAJIAOAD+FckpSq6UtEvxOiKjT+Lc3X8Ha3I5kkKMzHJJJJJ/Kq6+H4IXkj1K9hhZP4VO4/lxXOefP/z0b/vo1HyeTyT3Naxp1esvuJc49EdEh8PWkfmbpLqQHhSNg6d/XmsSa4muXDSnoMAAYAHoAKgoxkbhWkadtb6kSlfSxqarpN3pE6wXQHzqGVh0INbXh/xT/YltLbvCJA2WUjg7vc+lco8kkhBkYtjgZJOPzoTZ5i+bnZkbsdcd6J0+eHLPUzlG61Jry7lvruS7nOXkbJ9K2NK8QPpFncQW8S+bN0l7qPT/AAqTxFf6VdyxQ6RCscMS43bdrE+9c8kbyEiNS21SxwM4A6k+wpRipws1YSWhb0yyS/uxbyypCpBJZyB07c8VXWNIrkR3J+VXAkKnPAPOCOtMghkupVt7dTJI7BVVeSSe31r07Rvhbrc99GusKsFsOXKuCSPQAdM1tGD5rhKSW7PedJg06DTbdNJULalA0e0YyrDIPPOSOTWlUNtBFawR2sC7Y4lCIvoq8AflU1diOBu7uSwcTL9a3awYP9cv1rdFYVdzpobC0h6UtIelZG5x2vaGbzULfVNOdFvrXqrHh4myCG/XBrRsIHtp2GMA1554r8VzeHPF/mpH5qNaKjrnH8bMCKjtvitYqcz2kvPoQanmSZyrEU4yabsz2RlDqUfowwfxriLXwTpmlSXFxpwYPccHcchRnOB+NZMXxV8Pv/rI5k/4CD/I1fj+JfhV+GmdP95G/pRdFe2pSd7o6vSrA2UZVuprWrjU8e+FHGRfIPqGH9KXRPGWma49z9myFt2ABPG4Hv8AnVXRoqsW7JnZUVDDOk67kORU1BoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQA0jIrmNW8I6HqzGW6tUMh6uBtY/UjFdRSdKLXJlBS+JHi2o/DeCLVLV7RC1q5ZZVz907SVOfTPFWrX4f6ZI5DQDj3P+Neh6rrtrpV1Z2lwrE3snlIR0BPr+daccsTSFVxmkkjKNGnd2R56vw70gdbdf1/xqvH4EjsdUW4sl2xNEwcA8BsjH516nXIapqj6b4jsIWc+Veo8W0njeOVP9KLJDlThGzsamj2rWyeWe1btZtpcrI7J3zWjTNjJ1zVIdF0m41S4+7AhbHXJ7Dj1NfH8+sXfibWDJrl20cUzHf82EQckAL0GK+wdb0qHW9KuNKuCQlwhUkdQex/A18k6t4C8TaXfyWi2klwqn5ZI1yrL2P+I9aTTa0BkGnaveaJdy6bpTxTpLIAJCMg54BH581f8A9H8PandJrapdvPDvGFGCzHPfpWBcaVr2hhL+4t5bX5tquwwc4rEZmkYsxLE9SeTWEsPrqTyplhbh47n7Vb/umDbl2/w+wqa91TUNSK/bZml2fdB6DPt70Wl8LSN08iKQuCN0gJIBHbnH44zUdlcxW1ys00KzovVGJGfxHpWnL1tsUQSxywuY5kZGHVWBB/WtSxsbC50+4nnulhnix5aN/GMZP407XdZk1u7W4aMRhFCqByce571jY4xQuaUbvRj1CrunS2cV5G+oIZIf4lHB6dfwql0pMZq2roLHdSaN4WuLTzbTUBE+3gSEdfcdfyrhyACVBBweo6Gm1bgsry5wbeF3BOMqCRn61lCPJ8Ur+oRi+9ypir8mo3E8sEshBa3ChT7Kc/nW9a+D9SmDGYrDjpk5z+VFz4UuLdCVuImcfwE7SfzrN4ijJ2ubKnUSvYj0vVJzqM0FpJ9nS73bdxztc/dIPrnis+4Njd2bTkCG6jb5gOFk7EgdjTZNHv7eM3JKAR/NlXUnj0waySSSSe9VCnFvmiwlJ2szS0az/tDUYrZuVJy3+6Ooru9d+0G48n7dHawhMLGe5HqP5VwejTPBqlu8bbf3ig/QnBFdZrtnCt462mnNNJJ8zSfMVyfQCuXEJusr9jWl8DOQ1EFZ9vnpcYH30GB/Kl+yq+nfa4wd0cm2T0w3KmqkwYSsGTyyOCvIwR9ea6i0trdfC1zcysQZHwMdMr0H45rqnPkijGKu2c9bwXnltfWobbCRl1OCpP61Wd3kbdIxY+pOT+tXrOPUr9f7OtCzLncUBwv1Pb866m28GgSKl7cKpYfdX72fxpSxEKb99gqTlrFHDYruNC0eOxj/ALZ1U+WqfMinr9T/AEq5DpOgaYs14XNy1v1UkcMPYdf5Vy2sa7caw6hh5cS8hAeM+p96xdSVf3Kei6s0UVT1luGuazNq8/8AdhQ/Iv8AU+5rDxS1YjnSNdrQo5z1bOf0IrrhBQjyxRjKXM7srZrt9P8AC002nGdiommA2hhkKp78fxfyFZ1lr1pZw+WunxMTyTnOSP8AezirE/iDWdYY29gDGAu4rH97A68/0FctaVaTtFWRrBU1vqQ3lrpGjAqj/a7kHofuoR3I7/SuclmkmffIcn8v0p89tc25BuI3j3dNwIzWnpOp2WnsJLmzS4dW3IxYggjtjp+lbR92N73ZnUk+iMWvS/Cnw5vdaEd7qhNvZuMjH329MA9B71wOpXp1C8kvGRU3n7qjAFdz4b+I2r6QYrS/b7TaAhTu++qjj5T7ehrop6r3kYTcraHSD4PyfaAWvx5O7kBDu259c4zivU9D8NaV4fs/sdlGDnO92ALNnruOOnt0rRs9Ssb+1S8tZkeKUZU5H8vX1q97V1KMTklUk9zJTQtIivxqkdtGtyq7BIowQPYDj+taopaKpIzuJS0UUATW4/fL9a2xWNZjM49q2a56u510FoLSHpS0h6VmbHHz+GLO71e71XUIY5zIiRxBxu2qo54Pck1m/wDCC6POS720Yz6Lj+VUR45sdL1jUtO1V3ASfMTY3ADaARx05GfxratfHvhiVebxFPuCP6VOhzqdJ72MmT4b6I/SHb9CR/WuSt/Aul3D3VqxcSWsuxsN2Iyp/KvSbnxz4Yt4Wl+2o+P4U5J+grznwrrcl/rWsam42xzqpA9DngfXFJpGU1SclFK5KPhjayruimkH5Grul+BLrR52mgmZlddpBHocivSNFlaaHJ6VuVXKkbrD04u6Rj6Rby28OyXrWzRRTNgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACmOyopZjgAZJNPprAEEGgDyDx/rmkXEFlNZ3Ucs1rdJJtQ7jtHXp6YpzfEPQbW7aVWklUn+Ff8AGk8X/DiK836hoKiOXq8PRWPqvofbpWPZeBrXbEbi3bcygsHJ4J6jAqNehw/vud2sad18XbNci0s3Y/7bAfyzXCXXiHWPE+vWl7JHsWCRSioDhQGBJJr1q08DafEAVhjX/gIqbVbHT/D+nNqFym6OMqCF44JA/TOaLPqxujUlrUloWdEuXnu2fHBNdt2rFsBYxKj2xBWRQysO4PINbQxjirR2J32Csu+X51b1GK1KpXq5jDehq4P3iKq91mJcW1veQtbXUayxuMMjDII+lcRa/DTwpa3P2kwPL1/dyNuTn2x27c13tLXS4o5FJrY8k1L4SaVcbTpdw9tySwf5wc9MdMY/GtjSPhp4b04rJcxm8kC4bzuUz6hcYHtXoVQz3FvarvuZFiBz98gZxyepqeVIpTk9Lnjni/4a2UFhJf8Ah6J/OVyzxbsjZjkKPb0rw9ldCVcFSOoIwa911H4uQW17JDYWfnwocLIX27vU4wePSvIvEWsnX9Ym1YxCEy7fkBzjAx1rGfL0OmlzfaMXOOTzWlb39skha4s4pQe3zLg/gaz1VnYIgyWOAPUmtSfQdYtomnntnREGWYjgVzz5X7smbKVif+0tJ3Fv7NTkdPMbFa9r4h1G58vTtGtkhbtj5uPx/nXF09JJIm3xsUPqpwf0rOeGizWNVpnbX2t3mmRSQST+beS43kfciHooHf1riJZJJnMkrF2PUtyT+dNJJJJOSepresI/D8cZub95ZWXb+5UBcnvzzx+VKNONJXSuyalVs5/HfFLWvq1/Y3zg2VmlqFz90nkdsjoDWfPbT2zKtwhQsoZc91PQ1tF6bWM0yxplob6/ht9pYMw3Y7KOp/Kuq1d2+3OW1UID91E3YVew471Q0mIpot1PBkSyMI92cBV6kn2qtaSy2UE0+nSq6xFd++Mc544znjP0rjqPmk32OmOiM/UoZIZhI84uPNUMHBySOnOecj3rWtbTVNUso7GwRltlO5mboznqc+3YVU8QaeLC/JTiOYeYvcjdyf1qjFdtFEEiMin/AGZCBn6VtZygnFkaJ6ndCePw5by2kFvLvH3rjblSSOv0Fcbeajeahcq7HzJgQFdV2v8ATirNhaa1qh8lHl8tjhmYnaPrXQ7Y/DRjtbUxSXUvLvLkDB6AHpiuZckG+sjX3pLsjItfD+vlxdou13ByWPPPXI75qa58IXcEYfz4ix/hJ25+hNZ+q6nrJuDBezENGeNh2jB/3cZqO0/tfV1+wxZmVTnLDJXd33HkDitLVkufmSJXJtZslPhrU1k8k+XvxnbvAP5VmRafeXM721qhmdBk7OeB3+lblx4Y1yMG4bEjj0bLHt/KshrfVtMPm7JYC4xuGRkenFaQrXXxJmc4NLRFFI3aUQ9GLbeeOc4ro9R0K50C2ivJLkLcOcCNCQwGDzmsu/8A7N2QPYs5dk/eq/OH9j3zVGWaachpnZyoABYkkAfWtLSlbXQyu90ddD4yuFhSO4t0lZRyzd/wximzeMZmjKw2sUbngNjdj8MVk6VoGo6xk2iDYOC7HCgjtTdR0O50u7itLx41MmDuByFBOMn0rD2OHUrdTT6xLa5Ym1ex1AD7faKHOA0sR2t9QOlZkttbiMzW0wdR/C3Dj8O/4Vqa7ocGjCILdLO8nO1RjC9jnnrWRPY3lsUE8TIZACmR1B6YrWlybwehLqc25WyccEj0r2/4d+OA/wDxJtcndpGb9zLK2c8ABMn9M145e6bf6eF+2wtEH6bh1xVIV0xn1izOUFJH2yjrJyjBhnGQQR+lPr5X8J+Nb7wvI6bftFtJy0RbGG/vA8//AF6+i/D2v2fiTT/t9kGVQxRlb7wI9R/KumM0zknScTdoooqjIu2Ay7N6cVq1SslxFu9TV2uWbuzupq0QprdKdUcjpGjSSEBVGST2xUlnksvgK01Oa81XVDKJp55CiqdoCg4B6d+tZn/Cr7eQbopZV+pB/pU+v/FEx3DWmgwrKFJBlcEg/RR1/Guet/il4ihkH2qKCRfQKVP55P8AKobiedKeHTs0abfC1geLhsf7oro9L8HnT4xbQghScsT1J9TWvoPjiw1pOAY3X7yHqP8AH6128UqTKHQ5FNJdDqpUqa96CK9haC0hEY61eoFLVG4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUANrA1jW9F0RRJqUqxk9F6sfoBzW+elfOE+lz+I/F2orqTsqWzMSB1Kg4VR6UpOxhWqSjZRWrOx1D4s2EQK6ZavKR0ZztH6ZNcDrniXxL4ohMU0ey2U7ikakLx3JPJrsrfwfHNF5ulRJHLF8ybskN/ssT2Pr1Fa9jNo6Qme9kW3MZxJHIQGRh1BH8sdalnPOnOV1VlYp+GZLqKztLVnEnlrjcDkYz0B9q9chJMak9cV4N4X1iB9Z1CC0GLRmaWHP8ADz29M17RpV39qgDVSdzpoTUo6GrUUy742X1FTUh6U7mrVznaWprlPLmI7HkVynibxPY+F7NLq8V5GkbaiJ1JHJ5OAK61LS5xOLvZFbxvrV1oPh+a+s8eaSI1J/hLd8dyK+X7nUNT1R1W7nluGHCh2LHn0rovEfi3V/F9ykLrsiU4jgjyefU9yf5dq5+I3mi38c0sRjmiIYLICP04Nc1STfwnVCHKvMgvLG6sJPJvI2jfGcH0Nbdn4XvZ7X7fdMttbABi7/3T3A71kahqN1qly11eNuc/kB6AelO+2ald26aaHeSKMlljGTjj09q52qjSta5epSPyyHyjkA/Keh46GuvGneJtctzc3chWFEBBlbaCB7Dr9a43nrWzJ4h1mW2NnJcsYmXaVOOnp0oqwk7cthyT6GPjBxW5qtxo89rbDTYmilQFZAQOfcnuawqcp2sG9KuUevYbXUvz6TqFrbpd3ELLE/Rj71DYWUuoXkdlCQHlOAW4HrXV654uGqacNOghMYO3ezEHO30A6c1xallIYHBHpWdOVRxvJWYk3bU0tX0i60a4FrdlSxXcCpyMfpVa6vbm9ZHun3GNAi9BhV6DioJJJJjvkYuR3JzXVeEvCN54nuwoJitUP72bHT2Hqa1jFte9uGi3M2B7+10pkG37NdMFJPVSPpyK09PsrjULdbO0hENvIQZps7ixXrg+noK5eSaVY2tVcmIOTj1I4zWvdrZmNV0yG5RsDJP3Scc8YzXNVh06s3hLqa1/e2moau8R2skcLQxE93xx+vQ1x5EkEmGBV0PQ9iKYRj2NbeoPFc6baXb4E53RN6sqYAY+9XGPs7RQSfNqKPE2tKMLcEf8BX/CpI9T1jVn+xSYut4OEZQOnOQRgjFdT8PPCFt4hmnvdUjL2kI2AA4DSHtxzwOa5jVbG/8ACeuy20bGOSFj5bgfeQ9CMjkf1q3h4pcyirmXtm/duVtG0ltW1MafKxiJBJOMkY9qh1C2k0fUJbOObdsONyHGR7471Te6uXna6aRvNcklgcEk9elSiyv5oWvFhkeJfvSbSQPXJoUJN3exKve7ZvpP4de2aQTXkVwmNrFgdx9QOn61QbxJrJO0XJIHTKrn+VYddzp8ugSeF5Y7wILiMtjj58n7uD1xWNSEIatXK9o47M5Web7aSY7YLJ1Zo93PqdvQfyqhjsa6nQPEMGiWs8bQGWWXo2QO3Q98d65qaOVWEkilfM+ZcjGQe49RW1Nu7VtCeZt6nQ+HpdcRbgaNKFKLvZDglsf3Qe9WbQ6Rf6fc3Wt3LC6dxtbGWGPQdwfyFQ6X4R8TaiWksbWRduMlvk6+mcZ4rDv9OvdMuns7+NopUPIP9PaplQu+bYmybK7tl8gkgdC3XA6V0es+JZNZtII3iEUsL7tynjoMYznmuftree7nS2tUMkshwqqMkk167qvwrnXSbebSjm7RAZ0c/eY+nYbelaewUrN9Alypq55bqOr6hqxQ38vmbPu8AAfkBWZnHWvVvDvww1SfUFOvx+RapyQGBZ/9kY6e5r1XT/AHhjTLt7yC33M+QFkJdEB67Qf65rWFGy0JdWMdj5r0vQtW1p/L023ebGckDAGPfpXvfw38N6roFrctqiiNp2XCZyQFzyccc13em6XYaRbCz06FYYgSdq+p+vNX8VvGnbUwnW5tBaMZOB3oqe1TfMPbmqk7IziruxrRrsQL6CpKT2pa5LnchK5HxWs18ltoMDmM3zlZGHURINz4+vA/Guvrz3xpqDaLf6VrZUtDDJJHLjsJFHP6UMiq7R1LUWgafaqtjpsKRIvBIHJ9yepq3L4R0y5iMd1EsgP94VLpup2l1IJ4JFkjflWHeumDBhkd6NBqEWrJaHgmteEn8J6pbanp7M1pLII3B5KbzjBPcelepaLLNC5tpeoqPxZLDNBb6MCDNeTxhF77UYMzfQAVpiNTegpSSsRSioyajsbg6UtIOlLTNgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAQ1xOsaDLFqD69pUYkmaMpNCTtEq9iGwcMPcYNdvTaGTKKkec+GNenm8+G9tGtHhcDa2c4PvgUzxR4Jt/FLx39pILafo7FdwYduMjkV6BNbRTD5lFSRRrCmxelFtLEukpR5Z6nkNn4Si0B0t95LXDBDIRjceoA646V6fpdqtpF5Wea4L4ka9ZWumixhlBvPMSRAvVdhzk+laOh+KItVt4LwYVpFAkX0cdR/UVKaWhFOcVL2ceh6FRTI3DqGHen1RuUL2PcocdVrm9R0rT9Yt/supQrPFnO1h3Hcd67BlDAg96w5EMbFD2rek7qzOasrPmRjadoekaTF5Wn2scKg7hgc5PfJ5qHXfD2meIbRrTUE4bBEi4DqR0IOK3aStLLYw5ne586an8KtbgvRFprJPbueHJ2lBn+IdyPUV7H4b8Laf4bsRawASyE7pJWA3MSP0GOAK6iilGCRcqsmrHM6p4P8O6yS17aJv2bA6/KwHtjuO3FcRP8INIYobW8nQBhv3hWyvfGAuD+Yr12im4piVSS2Z5pqHwx8PyaS1nYoY7lRlJycsWHZuxB74Ar50uLea2ne2nQpIhKlSOcivtbisebQNGuNQXVJ7WN7lcYkI54qJU77GkKzW58x+HvB+s+IpttqnlRYYmaQEJwOnuSeOKtSfD/AMVR3UdobQlpQSGDAqMdct0FfVCoqKEQBQOw6UtCpIbryOS0LwjpOk6OumyQJK0ifv2cBizEfNz6elcd428Q6b4Z0tvC+hoscsi4YR8CNW6++4/pXr/J4FfI3jC8W/8AEt/cR/dMxUZGPu/L/Sip7q0FSXNLUy7C0u5X+0wqoSEgs7j5F+v+FX7/AFC9G5Pt/nbs5CZA9f8AOK7bSQbXw4geJWkZWIjchd2Tx19q5W8u7yZXgIs0V+Ni7cr+P/168aNd1KjutEeq6ajFWOcQW7QyNKzCXjYAMg+uTXSancq2jWdvbwhh5YLS4zgjqoPY+tcxNDJbyGOZcEdq67RzaXGiSxXVu84tpC6hSfmL/St67slPczp3d0bHw58VQ6FevYag5S2uSMH+FX6ZP1HBr3PWfD2jeI7dVv4hJhT5cin5lz3U9K+SrsYncrEYVY5VCc4B969x+E2r391b3Wl3D74rfa8ec5XdkEZ9K7qU7qzOKtC3vI6XR/hz4c0i4+0hHupAQUM+CFI9AAB+ea7gQQrGYVRQh/hAGOfapKdXQopHM5t7s8E8ZfDe7imn1XQx5sTtuNuo+dc9SOxGe3WvIpIZYXZJUKlTggjoa+2D61m3uk6dqMD297bpKj/eDDrjnr1rKVK7ujWFe2jPjhEZiOCR9K+vY9H0u8srQXVtHIIVjaPco+UgcYq1aaTptjbra2lvHHGnRQoxWkOOKqELbiqVebYTFUr7TNP1KF4L6BJUcYYMM5FXs0ZqzK5jaZ4f0bRtw0y1SAsckqOfzPNbNGaM0A3fcSilooEFFFFABWpZx7Y956tWdFH5kgX863AMAD0rKrLodFGPUWnUlHasDpErK1nSbbWdPl0+7GUkGM9wexH0pNY1qw0Oza91CTYg4A7sfQDua8ivPi5dGU/YLJBGOhlY5P4DgfrSbRhVq046TZy2oaB4r8JXLG28wxA5EkQJU/Uc4qSHxt41ZRbwuSemfKGf5V3OlfFKzvWFvqtv9nZuNwO5D9eARXcQw6XqADR4554qbLozmp0VLWlPQ858NQ30Vy+rak7XF9Ku1S3OxT1A9z3r1XTIJAvmy9T61NBpdrAcotaKjAwKtI7acFFWQ+iiigsKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKQ0tIelADA6ngHOKdmvN/Feo33hS6GtW0fnWtxhJ4ycYcfdYHnGenvXnuq/EvW79Ps2nILYNxlfnc/Q4/pUuVjmqYqMHaW57VrPifRtBjLX8wD9o15c/QV4vrfxI1nV2Npo6G2ibgbfmkYH3HT8PzrBsvDWo6lL9p1F2UscnJ3Ofz6VveHLD7Pc3OlzIFngbdnHLIehpXbOdzq1Gk/dTMOx8K316/nX8hUtzgfMx+p6Cur0zw/f6FeIuWa2uDgEjlX7A/WvVNH021EQkwCa6Hy48bdoxTUTohhYQ1W5n6XK3lCOTqK1aqxiHzGCEFlOGA7H3q1VHSFUbyLcvmDqKvGq81xbRKfPkVP94gU07MmUbqxj0lU5tT0qOQgXcJH++P8aWG+s7g4gmjkx/dYH+RrqTTOKUWnYt0VFJNFFgSuqZ6biBn6VDJf2MSNJJPGqqMklhwPzp3FZluiqaX9lIgkjnjKsMghh0/OrCSxyrujYMOmVOR+lFwsySisq+1zSNNi8+/uook3bcsw6+mBXMah8SfCliqlLg3JbtAu7H1zgD86TkluNRb2O8pK8nl+Lmi+bGILWdos/vXYAFR2wMkH8xSah8WdJ+xyDSoJnucYjEigLn1OCTx+tT7SPcpUpPod34h8R6f4asje3pyekcYxuc9gP6ntXzLoumPrOotczp+4DM8hz6nOKlNt4i8UXAubx3cZ+/JwoBPO0e3oK76xtYdE0vypX3JECzMBzzXlY/GJLlhuz08JhmndnN6hrXh+5YQz20kqw/KrAYGPbkHH4Vyt4+hOkjWSzpITlVbbsHt61pPNo8sTrBd3FvIuSPNGQ3t8v8AWsi3/sxrKZrov9qHKDOFOfw7VFCCirq5pUk2RR2FxNZSX/AjiIBJ759PpXXJFbWmiW9jL57POPOIgHzYb1z2rkre7n8tLI5eAPvMY4yfrXT3ceuXs6TzSJZRn5UVnCFVHt1NOtdtKT0CFrXRyl6sImItlkVBx+9+9kdemPyr2f4QGw8q9UE/bCV3A/dMfbHvnOfwry7V7QWyALfrdd2XPIz0PXB/nTfDGtPoGswagD8gbbIMZyh4auvD1E1dHNXg7NH15ilrP/tTThCJzcRhCM5LDp+dcjq/jOFFMGlfO548wj5R9PWu5ySOBQbdkjvs0da8dsfFmq2tx5tw5nQ9Ub+noau3/jW9nkX7AvkIBznDEn39Kn2iL9jI9Vorj9F8WWl8ggviIZxxk8K30Pb6GugOq6aG2m5iz6bx/jVJpkODTsaFFQxTwzjMLq4/2SDUtMmwtFJRQIWikpaACkzig1ZtofNfJ+6KTdlcqMbuxcs4tq7z1PT6VepoApa5W7u52xjZWFpD0NLTH5RgPSkNnn0Vha+IryXXNTHnQRO0NrEfuhUOGcjuWYHHtitH/hHrO9H72KMIegCiuK8KeII4oJ/Dt4dk9tNJszxuUsSR9Qe3pXqun3Ec0A2npStcxpcslfqeY+IvhlbT273Ojnyp1GRGfuN7exrD8G3t7HC8MmQ9q4jYHsD0H4c170cV57p2nwPqWtXkQBjlnRB7si/N+ppW1J9kozUoncWM/nwK/fFXaytLQxw7a1ao6QooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAMvV9Mg1fTp9PuRlJlI+h7H6g814z4e8NLa2sxlXNzDO0TnuAOmPYjmveKzm022Eks6Lh5sF/cjgfjSsZSpJyUzK0rRoI41kcZOK5XxxYvpc9t4qsUybciO4UfxRH/CvS4YxGm2ory1gvbaS1uF3RyqVYHuDQ1oOpHmVjntIvIyVMTbopAGQ9iDyK6rtmvEdO1KHwvJc6Jq8uw2T5hY5+eNuRjHU1naz8T9Ru1+y6LGYFPHmNy5+g7frS5jF4qEY+89Tt7/XbfSvGost423sCq/osgJ2E+5HFdpp96s5ZCeRXzGuha9fSG8kB81juy7fOT+v616t4U1G8cBrlSsqHy5VPUMP8etEZN7iw9WUm+ZWPRtatdQvLFoNNmEErEfOR27ivEfEPh7V9IZZ7+Tz0kOBICTz6HPINfQMbh1DDvVe8sbTUITb3kYkQ84aqOs+X8DpWUNJgjmE1s7xHPzbWIz/hX0ZceAvD8wPlxvGT3Vj/AFrzzxJ4NuNEi+2W7+db5wT0ZfTPqKdwPOb7TjfhfPnmZk4BZi2B6DNZ3/COxngzP+ldGKWmByU3h+QOEt5x06MSD+maqCfX9IUwRTTQpkt8jHae2eK6W/01bxllRzHInRh/Km2ialEwgu9ssePv55+mDSA4q2lgFyr3ytNHk7lDYJ+h9a101TS4NQaWCzD2jKEMcnLDHUg+tbt3o1nc8hfLbPVf8Kx28Ny7zslXbnjI5xUSpp7g0ixLq2n6eqLo5MkEvzSwTICB7Fupq00WkatbG60qQWd8BloS2Fb1Ck8c9qhTQrG3+e4fcMfxEKKqyr4c5jJIxxkbj+XFZPDrSzFy9mYP2y8zzM+R/tH/ABra0066bO51C0mIihX5y5zn2ANUJrXTTGWtbnLKCcOCM+w4rPEsqoY1dgrdQDwfqKqVJNWsi+aXRmmNW88sNRiSYNwWA2uB7GqMsEbXBhsS8y8bTtwT+FaWjX9lbiS01GFXhmBG7HzoexB69e1UtP1O80xzLZuEZhjOATUqLi3yoHJvc17fTdd0wNLPFJbQtxJLs3bV9RVia68O2w8yMSX0pXGZCQo/P+lZtz4l1m7ga3nuCUcYIAAyPwqnYXkNm5kkt0nb+HfnA/DvWfspS1n+A4Tklqalna/2mPMeS2tIWJGONwx6AnP5mqeqada2UiRWlyLlm6hR09OQSD9KyWO9i2AMnOB0pBkEEcH2rWNOSd0ynJNaovyx6lp4CTiSENyAcjNLG+qTQvNG0jRxDLsM4A96n1KG2S1tLmC4MzyoTIrNkowP6Z96rx6pex2L6aj4gc5K4HJ/yKalJq6M35Fm11u8txtYiUAYw3+NXP8AhI5/+eS/maotfvdWcemw20QYYG9V+dse9TRaBespaUrER2Jz/KtIt9UBs6frkVy/lTgRueh7Gt3g81xcfh+WQEpNGw9smtCPTtYtgWhuAxx905OfzqhHX2d9dWEomtJDGw9On4jvXe2fjqPywt9A2/1jxg/gSMfnXiNnceIJGbEW8Dghht5/Sntqmrq202ZyP9lqpTaJlTjLc9O1rxVd6k3l2u6CEdgfmP1IrEj1PUYTmO4kH/AjXO2r65MyM9kfLbGSM5wfY1uCzvH+7BIc+iH/AApOTYKKWiOr0nxjd2mU1EG4TsRgMP8AGupj8Z6G4G5pEPoUP9K81j0TWZeY7Oc/SNv8KtL4Y8Qv92xl/EY/matVGiHSi9T0Kbxloca5R3kPoqkfqcUyL4jadENgtJdvrlc/zriB4O8SsMizb8WUf1obwd4lUZNmx+jKf61Mp33KjTUdj1/RvFela3L5FqXSUDOyQYJHt1B/OumzXl3g/wAJX9hejU9SAiKAhEByee5x0r1GoLGswUFm4AGa5jRvEEerrd3UZX7PFOYYyOrbQMsfqTx7UnieLVNQtRpOl/u2uARJMfuog6/UnOAK8OudP8TeCJmaM+ZbsRlkyUb/AHh1B+v50nKxy1azhLbQ6zxx4Nurm4bxFoaly3MsafeyP4l9fcfiK4/TfHGu6O3lyASbeCJAQa9H8L+O7O9C2twfKl/usev0P+TXcTabpGrYllhjdj3KgmptfVGfseZ89GVjyuLx14l13FnYwx2qtw83J2j1GeM13+lLHHaxWFmD5adSerE9SfcmtBPDdmh+UAKOw6VtW9nDbDEYqkjpp03HWTuyaBPLjAqaiimahRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFV7iMywPEGKFlIDDqMjqKsUhoA82h8d2eneZp2vuYbu2OxztJEgHRlwD1HauR1z4p3Nxm20KIxg8ea4yx+i9qvfFPw+WSPX7dclcRzY9D90/nxVPS/CSafKkeA82Blz6n09KjW9jgl7aUnTTsjiYdE1jW5/tupyMC/JZ+XP4dhXomh+EUhw0MfPdm616Bp+gxQgPLya6KOJIxhBimo2N6WGjDXdmDZaBBAAzjJrS/sy0EjTJGFkcAMw6kL0/KtGlqjoIoo/LXbUtFFABVa6toby3e2uF3RyDDD2qzRQB5vL8N9NdiYZ5UB7cHFIvw204feuZT9MCvSaKAPNpvhtp7IfIuJFbsTgiuC1jwpq+kPlozNEekkYLD8R1FfQ1JigD5x0jwfrOvXi5Z7S0UfO5XBJ9t3Wu4HwstB/zEbk/gn+FerYpaAPGn+DOjyjEl9dMPcqf6VGPgnoQ/5fLg/wDfP+Fe00UAfO8nwQujIxi1JAmTtzGc47Z5ph+CF921KPP/AFzP/wAVX0XRQB8r+I/huvh+dAZ2lil+42ACCOoNcy3hu2IO2Rgfwr6l8VaDJr1isMDBJY23Lu6H1HFeVX3grXLC2a6kVHRBlvLbJA9cYFNAeWSaBBEA0YeY5+7kL+pqoZ7Syk3SWDIRxljx/hXYVuaR4c1DX2KW0Y8tT8zv90H+posB5kdYEsm21tEIPbbk/pTzLLcL/pWnkqp42gg16vqPgTUdFia5ijSWMcs0Q5HuR1xXL0AcW40Vk2zRyW8memCTUPkaUeLfzpmPZRjj1rt3jjc5dQx9xXVaJ4N1HVoPtduqQxHhWbjdj0AHSgDgdMt1hBItzECAdzEEk/zFW7qyhu8ebuGOPlJFdxf+CtfsFMgiE6DqYjk/l1rlHVom2yAqR2PBoAq29rBaJ5duu1etdP4a0pdY1iKzk/1fLv8A7q/4nArrNE8D22qaLHeTSPFNJkgjpjtxXSeF/CM2g38t3PMsoZNihQR1IOT+VAHX22nWNpGIreFEAGBhRVoRxr0UD8KfS0gGbF9KdjtS0UAJiloooAKSlooATFLRRQA3FQS2sEyNHKisrDBBGQRVmkoCx494l+GUU5a98Pt5MnXyiflJ/wBk9q43TPFus+HLr7BrMb/IcENww/xFfSWKwdb8O6Xr0Hk6hEGI+644Zfoalx7HJPDtPmpOzK2jeJLHVYVlikDA+n8iO1dMrBhlTmvnLWfCHiDwlK1/pTtLbjkunUD/AGl7j3FdJ4O8SatLayXF9IZd8m1M8AADt+dCY6dduXJJantlFUrGc3EIdu9Xao6gooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigClf2UGo2ctjdLuimUow9QeKoRaZ5KxDcXaNVUserYGMmtykoFbW4gzinUUUDCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKawyCD3p1FAHnt18PtMuL43MbtFExyYl6fge39K7ezs7awt0tbRBHGgwFFW6KAGkV574j8Dw35a70vEUx5ZOisf6H9K9EooA+bbfQtQfVY9KnheORmAIII47nPQjHevom1t47W3jtohhI1CgewqxiloASq0tnaTndNCjn1ZQf51aooAYFCjC8AdqdS0UAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFADGUMMHmsZtDsANsMSxjJbCjAyep/GtuloFYhgiWGMIvQVNRRQMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAG0tV7m4jtLaS6mOEiUux9lGTXy94h8ba1r07/AL5oLYk7YYzgbf8AaI+8frxXVhcHOu/d2Rz18RGktT6keeGPiR1X6kCkS4gkO2ORWPoCDXxZSV6X9jf3/wAP+Ccf9pf3fx/4B9s80V8c2Os6rprhrG6liAPRXIB+ozg16v4a+KEnmJaeIcMrHAnAwV92A4I9cAY9DXNXyupBXi7m1PHwk7SVj3CmuWCEpy2OPrTVdXQOpDKRkEcgg1438S9Zv9I1nTriycqY43YDnaSTjkd648PQdWfIjprVVTjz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KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAErjNe8LnV9d0zVQyhLNiZAepA+Zcfj1rs6KuFSUHeJM4KSszNsdKsNOkuJbOPy2uZDLKck5Y9+ScfhWj3ooxUNt6saSWiHUUUUDCiiigAooooAKKKKACiiigAooooAKKKKAKb2VpLcx3skSNNECEcgblB6gHrVuilouFgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA//2Q==" alt="Hatfield Heath Primary School PFA">
+  </div>
+  <div class="header-text">
+    <h1>Hatfield Heath PFA<br>Governance Advisor</h1>
+    <div class="subtitle">Your quick reference guide to what we can and can&rsquo;t do</div>
+  </div>
+</header>
+
+<main>
+
+  <div class="section">
+    <div class="section-title">Our Rules at a Glance</div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">&#127919;</div>
+        <h3>Our Purpose</h3>
+        <p>The PFA exists to advance the education of pupils at Hatfield Heath Primary School.</p>
+        <button class="card-btn" data-modal="modal-purpose">Read more</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#10003;</div>
+        <h3>What We Can Spend On</h3>
+        <p>Educational equipment, school activities, events, and resources that benefit pupils.</p>
+        <button class="card-btn" data-modal="modal-allowed">Read more</button>
+      </div>
+      <div class="card">
+        <div class="card-icon">&#10007;</div>
+        <h3>What We Cannot Spend On</h3>
+        <p>Personal gifts, statutory funding replacements, or anything unrelated to pupils&rsquo; education.</p>
+        <button class="card-btn" data-modal="modal-denied">Read more</button>
+      </div>
+    </div>
+    <div class="topics">
+      <button class="topic-pill" data-modal="modal-licences">&#128203; Licences &amp; Events</button>
+      <button class="topic-pill" data-modal="modal-insurance">&#128737; Insurance</button>
+      <button class="topic-pill" data-modal="modal-conflict">&#9878; Conflicts of Interest</button>
+      <button class="topic-pill" data-modal="modal-charity">&#127963; Charity Registration</button>
+      <button class="topic-pill" data-modal="modal-raffles">&#127903; Raffles &amp; Alcohol</button>
+      <button class="topic-pill" data-modal="modal-finance">&#163; Financial Controls</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Ask a Question</div>
+    <div class="qa-section">
+      <div class="qa-disclaimer">
+        <strong>&#9888; This is not AI.</strong> This tool uses simple keyword matching against our governing documents. It provides guidance only &mdash; not legal advice. For anything complex or uncertain, speak to the Treasurer or Chair, or contact Parentkind on <strong>0300 123 5460</strong>.
+      </div>
+      <div class="search-row">
+        <input type="text" id="questionInput" placeholder="e.g. Can we buy a gift for a retiring teacher?">
+        <button id="searchBtn">Find Answer</button>
+      </div>
+      <div class="search-hint">Try: "buy books", "staff party", "raffle tickets", "alcohol", "film night", "playground equipment", "teacher gift"</div>
+      <div id="answerBox">
+        <div class="answer-verdict" id="answerVerdict"></div>
+        <div class="answer-text" id="answerText"></div>
+        <div class="answer-source" id="answerSource"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="ai-section">
+      <button class="ai-toggle" id="aiToggle">
+        <span>&#129302; Want a more detailed answer? Use an AI assistant (ChatGPT or Claude)</span>
+        <span class="ai-arrow" id="aiArrow">&#9660;</span>
+      </button>
+      <div class="ai-body" id="aiBody">
+        <p class="ai-intro">Paste the text below into <strong>ChatGPT</strong> or <strong>Claude</strong> to get a detailed answer based on our actual governing documents. Replace the placeholder at the end with your question.</p>
+        <div class="prompt-box" id="aiPrompt">You are helping a volunteer at Hatfield Heath Primary School Parents and Friends Association (PFA) understand what their charity is allowed to do.
+
+GOVERNING DOCUMENTS SUMMARY:
+
+1. CONSTITUTION OF HATFIELD HEATH PFA
+- The PFA's object is to advance the education of pupils at the school.
+- The PFA may: (a) develop relationships between staff, parents and others associated with the school; (b) engage in activities that support the school and advance pupils' education; (c) provide educational facilities or items not covered by statutory funding, in consultation with the Governing Body.
+- The PFA must be non-party political and non-sectarian.
+- The PFA must hold Public Liability and Personal Accident Insurance.
+- Committee: Chair, Vice Chair, Secretary, Treasurer, and five other members. Officers elected annually at AGM.
+
+2. HH PFA SPENDING POLICY (January 2026)
+The PFA can fund:
+- Outdoor / playground enhancements
+- Learning resources beyond the basics: library books, topic books, STEM kits, specialist art supplies, geography/history artefacts, globes, maps, models, technology enhancements
+- Cultural and creative enrichment: visiting theatre groups, authors, musicians, workshops, costumes
+- Subsidies for trips and experiences: coach hire, museum fees, hardship funds
+- Community extras outside statutory funding: sports day equipment, competition prizes, refreshments for events, decorations for fairs
+- Wellbeing support not covered by statutory funding: sensory room equipment, calm corners, beanbags, soft furnishings, mindfulness resources
+
+The PFA cannot fund:
+- Staffing costs
+- Core curriculum (textbooks, exercise books, stationery, basic essential equipment)
+- Building maintenance / compliance
+- Utilities and operational costs
+- Anything the school must provide for legal, safety, or curriculum reasons
+
+The three-question test (all must be YES):
+1. Does this item enhance learning, wellbeing, or school life?
+2. Is the item non-statutory (not something the school is legally required to provide)?
+3. Has the Headteacher (or delegate) confirmed it is not part of the school's core budget?
+
+3. PARENTKIND TREASURER'S GUIDE (2026)
+- All spending decisions are made collectively by the elected committee.
+- Restricted funds must only be used for their designated purpose.
+- The PFA is not VAT exempt (exception: school-placed orders).
+- Gift Aid: claim 25p per GBP1 donated by UK taxpayers (requires HMRC registration).
+- Two signatories recommended on all payments.
+- PTAs with income over GBP5,000 must register with the Charity Commission.
+- Independent examination required if income exceeds GBP25,000.
+
+4. PARENTKIND GOVERNANCE GUIDE (2025)
+- Spending on personal gifts (thank-you gifts for teachers or committee members) is generally outside charitable objectives.
+- The school cannot control or dictate how PFA funds are spent.
+- Conflict of interest: committee members with personal financial interests must declare, leave the discussion, and not vote.
+- Alcohol at events: Temporary Event Notice (TEN) required - GBP21, apply 10+ working days before. Max 500 people.
+- Advance raffle ticket sales: Small Society Lottery licence required.
+- Film screenings: film licence required (not covered by school licence). Fines up to GBP5,000 without one.
+- Music at events: TheMusicLicence required.
+- The PFA is NOT covered by the school's insurance.
+
+Based on the above, please answer the following question from a PFA volunteer. Be clear, practical and concise. Note if committee approval is needed. Note if uncertain and professional advice should be sought.
+
+QUESTION: [paste your question here]</div>
+        <button class="copy-btn" id="copyBtn">&#128203; Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <button class="docs-btn" data-modal="modal-docs">
+      <span>&#128196;</span>
+      <span>View Source Documents</span>
+    </button>
+  </div>
+
+</main>
+
+<!-- MODALS -->
+
+<div class="modal-overlay" id="modal-purpose">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Our Purpose</h2>
+      <button class="modal-close" data-close="modal-purpose">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>The Charitable Object</h3>
+      <p>The PFA exists to <strong>advance the education of pupils at Hatfield Heath Primary School.</strong> This is the single most important test for everything the PFA does.</p>
+      <h3>In furtherance of this, the PFA may:</h3>
+      <ul>
+        <li>Develop relationships between staff, parents and others connected with the school</li>
+        <li>Engage in activities that support the school and advance the education of its pupils</li>
+        <li>Provide or assist in providing educational facilities or items not already provided from statutory (government) funds &mdash; in consultation with the Governing Body</li>
+      </ul>
+      <h3>Important Principles</h3>
+      <ul>
+        <li>The PFA must remain <strong>non-party political</strong> and <strong>non-sectarian</strong></li>
+        <li>The PFA is legally separate from the school &mdash; PFA funds belong to the PFA</li>
+        <li>The school cannot direct or control how PFA money is spent</li>
+        <li>All spending decisions are made <strong>collectively by the elected committee</strong></li>
+      </ul>
+      <h3>The Three-Question Test (from our Spending Policy)</h3>
+      <div class="policy-box">
+        Before any purchase, the answer must be YES to all three:<br><br>
+        1. Does this item enhance learning, wellbeing, or school life?<br>
+        2. Is the item non-statutory (not something the school is legally required to provide)?<br>
+        3. Has the Headteacher (or delegate) confirmed it is not part of the school's core budget?
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-allowed">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>What We Can Spend On</h2>
+      <button class="modal-close" data-close="modal-allowed">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>From our Spending Policy &mdash; <span class="tag-allowed">Allowed</span></h3>
+      <table>
+        <tr><th>Category</th><th>Examples</th></tr>
+        <tr><td><strong>Outdoor &amp; Playground</strong></td><td>Playground enhancements, trim trails, outdoor learning</td></tr>
+        <tr><td><strong>Learning Resources Beyond the Basics</strong></td><td>Library books, topic books, STEM kits, specialist art supplies, geography/history artefacts, globes, maps, models, tech enhancements</td></tr>
+        <tr><td><strong>Cultural &amp; Creative Enrichment</strong></td><td>Visiting theatre groups, authors, musicians, workshops, costumes</td></tr>
+        <tr><td><strong>Trips &amp; Experiences</strong></td><td>Coach hire, museum fees, hardship funds for pupils</td></tr>
+        <tr><td><strong>Community Extras</strong></td><td>Sports day equipment, competition prizes, event refreshments, fair decorations</td></tr>
+        <tr><td><strong>Wellbeing Support</strong></td><td>Sensory room equipment, calm corners, beanbags, mindfulness resources</td></tr>
+        <tr><td><strong>Running Costs</strong></td><td>Insurance, bank charges, Parentkind membership, printing</td></tr>
+      </table>
+      <p><em>The golden rule: if the committee can clearly explain how this advances pupils' education or wellbeing, and it is not a statutory responsibility, it is likely permitted.</em></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-denied">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>What We Cannot Spend On</h2>
+      <button class="modal-close" data-close="modal-denied">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>From our Spending Policy &mdash; <span class="tag-denied">Not Permitted</span></h3>
+      <ul>
+        <li><strong>Staffing costs</strong> &mdash; teacher and TA salaries are a statutory responsibility</li>
+        <li><strong>Core curriculum materials</strong> &mdash; textbooks, exercise books, stationery, basic essential equipment</li>
+        <li><strong>Building maintenance or compliance</strong></li>
+        <li><strong>Utilities and operational costs</strong></li>
+        <li><strong>Anything the school must provide</strong> for legal, safety, or curriculum reasons</li>
+      </ul>
+      <h3>Also Generally Not Permitted</h3>
+      <ul>
+        <li><strong>Personal gifts</strong> for teachers, staff, or committee members</li>
+        <li><strong>Political or religious activities</strong> &mdash; the PFA must remain non-party political and non-sectarian</li>
+        <li><strong>Payments to committee members' own businesses</strong> without proper conflict of interest management</li>
+        <li><strong>Personal expenses</strong> without receipts</li>
+      </ul>
+      <div class="policy-box"><strong>Key principle:</strong> If the school must provide it for legal, safety, or curriculum reasons &mdash; the PFA should not fund it.</div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-licences">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Licences &amp; Events</h2>
+      <button class="modal-close" data-close="modal-licences">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="policy-box">The PFA is not automatically covered by any licences the school holds. Always check before your event.</div>
+      <h3>Alcohol</h3>
+      <p>A <strong>Temporary Event Notice (TEN)</strong> is required to serve alcohol. Apply to your local council &mdash; &pound;21 per event, at least 10 clear working days before. Max 500 people. It is <strong>illegal</strong> to include alcohol in ticket price without a TEN.</p>
+      <h3>Raffles &amp; Lotteries</h3>
+      <p>Selling tickets <strong>in advance</strong> requires a Small Society Lottery licence from your local council. On-the-night cloakroom raffles do not. Children under 16 cannot buy or sell raffle tickets.</p>
+      <h3>Film Nights</h3>
+      <p>A <strong>film licence</strong> is required (e.g. MPLC or Filmbankmedia) &mdash; the school's licence does not cover PFA events. Fines up to <strong>&pound;5,000</strong> without one. A separate music licence is also needed.</p>
+      <h3>Music</h3>
+      <p><strong>TheMusicLicence</strong> is required to play recorded music at events. A TEN does not cover this.</p>
+      <h3>Fireworks</h3>
+      <p>Speak to your local authority first. Full risk assessment required. Fireworks must be 100m from buildings; viewing area at least 25m away. Police and fire brigade notified 7 days before. At least one First Aider and one steward per 250 spectators.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-insurance">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Insurance</h2>
+      <button class="modal-close" data-close="modal-insurance">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="policy-box"><strong>The PFA is NOT covered by the school's insurance.</strong> This is a common and costly misconception.</div>
+      <h3>What the PFA Must Have</h3>
+      <ul>
+        <li><strong>Public Liability Insurance</strong> &mdash; required by our constitution (Clause 4)</li>
+        <li><strong>Personal Accident Insurance</strong> &mdash; also required by our constitution</li>
+        <li>These cover meetings, activities, officers and the committee</li>
+      </ul>
+      <h3>Third-Party Vendors</h3>
+      <p>Any external company hired (caterers, entertainers, inflatable hire) must have their own public liability insurance. Always ask to see proof before contracting them.</p>
+      <h3>Getting Insurance</h3>
+      <p>Parentkind membership includes comprehensive insurance cover. Contact Parentkind on <strong>0300 123 5460</strong> or <strong>info@parentkind.org</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-conflict">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Conflicts of Interest</h2>
+      <button class="modal-close" data-close="modal-conflict">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>What is a Conflict of Interest?</h3>
+      <p>A conflict arises when a committee member's personal or financial interests could influence their ability to act in the best interests of the PFA. This applies to all members equally.</p>
+      <h3>What to Do</h3>
+      <ul>
+        <li><strong>Declare</strong> the conflict openly at the meeting</li>
+        <li><strong>Leave</strong> the relevant part of the discussion</li>
+        <li><strong>Abstain</strong> from the vote entirely</li>
+        <li>Record it in the meeting minutes</li>
+      </ul>
+      <h3>Example</h3>
+      <p>If the PFA is hiring a company and a committee member owns that company, they cannot vote on appointing themselves. They must declare, step out, and not vote.</p>
+      <h3>Note</h3>
+      <p>Having a conflict is not wrong &mdash; failing to declare and manage it properly is. The PFA should have a conflict of interest policy in place.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-charity">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Charity Registration</h2>
+      <button class="modal-close" data-close="modal-charity">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>Registration Threshold</h3>
+      <ul>
+        <li>Annual income over <strong>&pound;5,000</strong> &rarr; must register with the Charity Commission for England and Wales</li>
+        <li>Once registered, committee members become <strong>Trustees</strong> with legal responsibilities</li>
+      </ul>
+      <h3>Annual Obligations (if registered)</h3>
+      <ul>
+        <li>Submit annual return within <strong>10 months</strong> of financial year end</li>
+        <li>Prepare annual accounts and a Trustees' Annual Report</li>
+        <li>Income over <strong>&pound;25,000</strong> &rarr; independent examination of accounts legally required</li>
+        <li>Notify the Charity Commission of Trustee changes</li>
+      </ul>
+      <h3>Independent Examination</h3>
+      <p>The examiner doesn't need formal qualifications but <strong>cannot be a current committee member</strong> or anyone related to one. A school bursar, maths teacher, or parent with accounting experience are suitable.</p>
+      <h3>More Help</h3>
+      <p>Contact Parentkind: <strong>0300 123 5460</strong> / info@parentkind.org</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-raffles">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Raffles &amp; Alcohol</h2>
+      <button class="modal-close" data-close="modal-raffles">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>Raffles</h3>
+      <ul>
+        <li><strong>On-the-night only</strong> (cloakroom tickets): No licence needed</li>
+        <li><strong>Tickets sold in advance</strong>: Small Society Lottery licence required from local council</li>
+        <li>Children under 16 cannot buy or sell raffle tickets</li>
+        <li>Send tickets home in sealed envelopes addressed to parents/guardians</li>
+      </ul>
+      <h3>Alcohol</h3>
+      <ul>
+        <li>Requires a <strong>Temporary Event Notice (TEN)</strong> from your local council</li>
+        <li>Cost &pound;21. Apply at least 10 working days in advance</li>
+        <li><strong>Illegal</strong> to include wine in a ticket price, or serve alcohol and ask for donations</li>
+        <li>Max 500 people including staff. Max 5 TENs per year. Consecutive events need a 24-hour gap</li>
+        <li>Failure to comply: fine and/or up to 6 months imprisonment</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-finance">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Financial Controls</h2>
+      <button class="modal-close" data-close="modal-finance">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <h3>Who Approves Spending?</h3>
+      <p>All spending decisions are made <strong>collectively by the elected committee</strong>. The Treasurer manages records but does not approve spending alone.</p>
+      <h3>Best Practice Rules</h3>
+      <ul>
+        <li>Two signatories on all payments</li>
+        <li>All transactions must have a receipt or invoice</li>
+        <li>Bank statements reconciled monthly</li>
+        <li>Financial updates at every committee meeting</li>
+        <li>Records kept for the current year plus 6 previous years</li>
+      </ul>
+      <h3>Restricted vs Unrestricted Funds</h3>
+      <ul>
+        <li><strong>Restricted</strong>: donated for a specific purpose &mdash; must only be used for that purpose</li>
+        <li><strong>Unrestricted</strong>: can be used for any activity meeting charitable aims</li>
+        <li>Both must be tracked separately</li>
+      </ul>
+      <h3>Can the School Control Our Spending?</h3>
+      <p><strong>No.</strong> The PFA and school are legally separate. PFA funds belong to the PFA. The school cannot direct or audit PFA spending.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-docs">
+  <div class="modal">
+    <div class="modal-header">
+      <h2>Source Documents</h2>
+      <button class="modal-close" data-close="modal-docs">&#10005;</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-constitution">Constitution</button>
+      <button class="tab-btn" data-tab="tab-spending">Spending Policy</button>
+      <button class="tab-btn" data-tab="tab-treasurer">Treasurer Guide</button>
+      <button class="tab-btn" data-tab="tab-governance">Governance Guide</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-content active" id="tab-constitution">
+        <h3>Constitution of Hatfield Heath Primary School Parents and Friends Association</h3>
+        <p><strong>1. Name:</strong> Hatfield Heath Primary School Parents and Friends Association.</p>
+        <p><strong>2. Object:</strong> To advance the education of pupils in the school. In furtherance of this the Association may:</p>
+        <ul>
+          <li>(a) Develop more extended relationships between staff, parents and others associated with the school</li>
+          <li>(b) Engage in activities which support the school and advance the education of the pupils attending it</li>
+          <li>(c) Provide and assist in the provision of such facilities or items for education at the school (not provided from statutory funds) as the Committee in consultation with the Governing Body shall from time to time determine</li>
+        </ul>
+        <p><strong>3.</strong> Non-party political and non-sectarian.</p>
+        <p><strong>4.</strong> Must take out Public Liability and Personal Accident Insurance.</p>
+        <p><strong>5.</strong> May appoint a President.</p>
+        <p><strong>6.</strong> May appoint Vice Presidents (submitted at AGM).</p>
+        <p><strong>7. Membership:</strong> All parents/guardians of pupils, all school staff, friends and Governors.</p>
+        <p><strong>8. Committee:</strong> Chairman, Vice Chairman, Honorary Secretary, Honorary Treasurer and five other members. Max two posts may be held by friends.</p>
+        <p><strong>9.</strong> Officers and Committee elected at AGM and serve until the next AGM.</p>
+        <p><strong>10.</strong> Committee may co-opt a maximum of two additional members.</p>
+      </div>
+      <div class="tab-content" id="tab-spending">
+        <h3>Hatfield Heath PFA Spending Policy &mdash; January 2026</h3>
+        <p>This policy seeks to clarify what can and cannot be funded by the PFA. It should be used as a reference guide only and does not replace the Constitution or any applicable school rules or laws.</p>
+        <h3>The Three-Question Test</h3>
+        <div class="policy-box">
+          All three must be answered YES before any purchase:<br><br>
+          1. Does this item enhance learning, wellbeing, or school life?<br>
+          2. Is the item non-statutory (not something the school is legally required to provide)?<br>
+          3. Has the Headteacher (or delegate) confirmed it is not part of the school's core budget?
+        </div>
+        <h3>PFA Can Fund</h3>
+        <ul>
+          <li><strong>Outdoor / playground enhancements</strong></li>
+          <li><strong>Learning resources beyond the basics:</strong> library books, topic books, STEM kits, specialist art supplies, geography/history artefacts, globes, maps, models, technology enhancements</li>
+          <li><strong>Cultural &amp; creative enrichment:</strong> visiting theatre groups, authors, musicians, workshops, costumes</li>
+          <li><strong>Trips &amp; experiences:</strong> coach hire, museum fees, hardship funds</li>
+          <li><strong>Community extras:</strong> sports day equipment, competition prizes, event refreshments, fair decorations</li>
+          <li><strong>Wellbeing support:</strong> sensory room equipment, calm corners, beanbags, soft furnishings, mindfulness resources</li>
+        </ul>
+        <h3>PFA Cannot Fund (Statutory Responsibilities)</h3>
+        <ul>
+          <li>Staffing costs</li>
+          <li>Core curriculum: textbooks, exercise books, stationery, basic essential equipment</li>
+          <li>Building maintenance and compliance</li>
+          <li>Utilities and operational costs</li>
+          <li>Anything the school must provide for legal, safety, or curriculum reasons</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="tab-treasurer">
+        <h3>Parentkind &mdash; Ultimate Guide for PTA Treasurers (2026)</h3>
+        <h3>Role of the Treasurer</h3>
+        <p>The Treasurer maintains records and manages the bank account. Spending decisions are made collectively &mdash; not by the Treasurer alone.</p>
+        <h3>Key Rules</h3>
+        <ul>
+          <li>All spending must match charitable objectives</li>
+          <li>Restricted funds must only be spent on their designated purpose</li>
+          <li>PFA is not VAT exempt (exception: school-placed orders)</li>
+          <li>Gift Aid: 25p per &pound;1 donated by UK taxpayers (requires HMRC registration)</li>
+          <li>Two signatories recommended on all payments</li>
+          <li>All transactions must have receipts/invoices</li>
+          <li>Records kept for 6 years</li>
+        </ul>
+        <h3>Charity Registration</h3>
+        <ul>
+          <li>Income over &pound;5,000: must register with Charity Commission</li>
+          <li>Annual return within 10 months of financial year end</li>
+          <li>Independent examination if income exceeds &pound;25,000</li>
+        </ul>
+        <h3>Reporting</h3>
+        <ul>
+          <li>Monthly updates to committee</li>
+          <li>Quarterly detailed reports</li>
+          <li>Annual Treasurer's report at AGM</li>
+          <li>Accounts available to any member within two months of request</li>
+        </ul>
+      </div>
+      <div class="tab-content" id="tab-governance">
+        <h3>Parentkind &mdash; Ultimate PTA Guide to Governance (2025)</h3>
+        <h3>Spending Golden Rule</h3>
+        <p>All spending must meet the PFA's charitable objectives. The committee makes all decisions collectively. The school cannot direct PFA spending.</p>
+        <h3>What Is Generally Not Permitted</h3>
+        <ul>
+          <li>Personal gifts for teachers or committee members</li>
+          <li>Anything not demonstrably benefiting pupils' education</li>
+          <li>Replacing statutory government funding</li>
+        </ul>
+        <h3>Conflicts of Interest</h3>
+        <p>Declare, leave the discussion, abstain from the vote. Record in minutes.</p>
+        <h3>Licences Summary</h3>
+        <ul>
+          <li>Alcohol: TEN required &mdash; &pound;21, 10+ working days notice</li>
+          <li>Advance raffles: Small Society Lottery licence</li>
+          <li>Film screenings: film licence required (not covered by school)</li>
+          <li>Music: TheMusicLicence required</li>
+          <li>Fireworks: local authority consultation, risk assessment, insurance</li>
+        </ul>
+        <h3>Insurance</h3>
+        <ul>
+          <li>PFA is NOT covered by school insurance</li>
+          <li>Public Liability and Personal Accident insurance required</li>
+          <li>Third-party vendors must have their own public liability cover</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end mainContent -->
+
+<script>
+(function() {
+
+  // PASSWORD LOGIC
+  var PASS = 'hatfieldheath';
+  var pwScreen = document.getElementById('passwordScreen');
+  var mainContent = document.getElementById('mainContent');
+  var pwInput = document.getElementById('pwInput');
+  var pwBtn = document.getElementById('pwBtn');
+  var pwError = document.getElementById('pwError');
+
+  // Set the logo inside password screen
+  var logoImg = document.querySelector('.logo-wrap img');
+  if (logoImg) document.getElementById('pwLogo').src = logoImg.src;
+
+  function checkPassword() {
+    if (pwInput.value === PASS) {
+      pwScreen.style.display = 'none';
+      mainContent.style.display = 'block';
+      sessionStorage.setItem('pfa_auth', '1');
+    } else {
+      pwError.style.display = 'block';
+      pwInput.value = '';
+      pwInput.focus();
+    }
+  }
+
+  if (sessionStorage.getItem('pfa_auth') === '1') {
+    pwScreen.style.display = 'none';
+    mainContent.style.display = 'block';
+  } else {
+    pwScreen.style.display = 'flex';
+    mainContent.style.display = 'none';
+    setTimeout(function() { pwInput.focus(); }, 100);
+  }
+
+  pwBtn.addEventListener('click', checkPassword);
+  pwInput.addEventListener('keydown', function(e) { if (e.key === 'Enter') checkPassword(); });
+
+
+
+  // MODAL OPEN/CLOSE
+  function openModal(id) {
+    var el = document.getElementById(id);
+    if (el) { el.classList.add('open'); document.body.style.overflow = 'hidden'; }
+  }
+  function closeModal(id) {
+    var el = document.getElementById(id);
+    if (el) { el.classList.remove('open'); document.body.style.overflow = ''; }
+  }
+
+  // Button click delegation
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-modal]');
+    if (btn) { openModal(btn.getAttribute('data-modal')); return; }
+    var cl = e.target.closest('[data-close]');
+    if (cl) { closeModal(cl.getAttribute('data-close')); return; }
+    if (e.target.classList.contains('modal-overlay')) { closeModal(e.target.id); return; }
+    if (e.target.id === 'searchBtn') { findAnswer(); return; }
+    if (e.target.id === 'copyBtn') { copyPrompt(); return; }
+    if (e.target.id === 'aiToggle' || e.target.closest('#aiToggle')) { toggleAI(); return; }
+    var tabBtn = e.target.closest('[data-tab]');
+    if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab'), tabBtn); return; }
+  });
+
+  // Escape key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(function(m) { closeModal(m.id); });
+    }
+  });
+
+  // Enter key on input
+  document.getElementById('questionInput').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') findAnswer();
+  });
+
+  // TABS
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+    var tab = document.getElementById(tabId);
+    if (tab) tab.classList.add('active');
+    if (btn) btn.classList.add('active');
+  }
+
+  // AI TOGGLE
+  function toggleAI() {
+    var body = document.getElementById('aiBody');
+    var arrow = document.getElementById('aiArrow');
+    var open = body.style.display === 'block';
+    body.style.display = open ? 'none' : 'block';
+    arrow.style.transform = open ? '' : 'rotate(180deg)';
+  }
+
+  // COPY PROMPT
+  function copyPrompt() {
+    var text = document.getElementById('aiPrompt').innerText;
+    var btn = document.getElementById('copyBtn');
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(function() {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(function() { btn.textContent = 'Copy to Clipboard'; btn.classList.remove('copied'); }, 2000);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      btn.textContent = 'Copied!';
+      btn.classList.add('copied');
+      setTimeout(function() { btn.textContent = 'Copy to Clipboard'; btn.classList.remove('copied'); }, 2000);
+    }
+  }
+
+  // Q&A DATA
+  var qaData = [
+    { keywords: ['book','books','reading','library','novels','textbook','topic book'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Buying books and reading materials is explicitly listed in our Spending Policy as allowed. Library books, topic books and specialist reading resources clearly support pupils education and go beyond core statutory provision.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(b) and 2(c)' },
+    { keywords: ['whiteboard','interactive board','projector','display screen'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Classroom whiteboards and display technology are specifically cited as examples of spending that supports educational objectives. This is a straightforward purchase with committee approval.',
+      source: 'Parentkind Governance Guide; HH PFA Spending Policy 2026' },
+    { keywords: ['computer','laptop','tablet','ipad','chromebook','technology','it equipment','stem'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Technology enhancements beyond basic IT provision are explicitly listed in our Spending Policy as something the PFA can fund. The committee should confirm the equipment goes beyond what the school is statutorily required to provide.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(c)' },
+    { keywords: ['playground','outdoor','climbing','trim trail','play equipment'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Outdoor and playground enhancements are explicitly listed in our Spending Policy as permitted. This is a well-established and appropriate use of PFA funds. Committee approval and discussion with the school are recommended.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(b)' },
+    { keywords: ['trip','trips','school trip','visit','museum','theatre trip','coach','excursion','outing'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Subsidies for trips and experiences are explicitly listed in our Spending Policy as allowed, including coach hire, museum fees and hardship funds. The committee should agree the amount and ensure broad benefit across pupils.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(b)' },
+    { keywords: ['music','instrument','drama','theatre','arts','art','creative','choir','workshop','author','musician'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Cultural and creative enrichment is explicitly listed in our Spending Policy as permitted. Visiting theatre groups, authors, musicians and workshops all fall within this category.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(b)' },
+    { keywords: ['sport','sports','pe kit','football','netball','sports day','competition','prize'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Sports day equipment and competition prizes are explicitly listed in our Spending Policy as community extras the PFA can fund. PE kit and sports equipment also falls within permitted learning resources.',
+      source: 'HH PFA Spending Policy 2026' },
+    { keywords: ['sensory','wellbeing','calm corner','beanbag','soft furnishing','mindfulness','mental health'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Wellbeing support not covered by statutory funding is explicitly listed in our Spending Policy as allowed. Sensory equipment, calm corners, beanbags and mindfulness resources all fall within this category.',
+      source: 'HH PFA Spending Policy 2026' },
+    { keywords: ['welcome pack','starter pack','new pupils','reception starter'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Welcome or starter packs for new pupils support community engagement and pupils education and are an appropriate use of PFA funds.',
+      source: 'Constitution Clause 2(a); Parentkind Governance Guide' },
+    { keywords: ['first aid','cpr','defibrillator','medical training'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'First Aid training for pupils is specifically cited in the Parentkind Governance Guide as an example activity that meets PFA charitable objectives. This is an appropriate and well-regarded use of funds.',
+      source: 'Parentkind Governance Guide' },
+    { keywords: ['refreshment','refreshments','food','drinks','event food','fair food','decoration','decorations'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Refreshments for events and decorations for school fairs and celebrations are explicitly listed in our Spending Policy as community extras the PFA can fund.',
+      source: 'HH PFA Spending Policy 2026' },
+    { keywords: ['insurance','public liability','cover'],
+      verdict: 'allowed', label: 'REQUIRED BY CONSTITUTION',
+      answer: 'The PFA is required by its constitution (Clause 4) to maintain Public Liability and Personal Accident Insurance. Insurance premiums are a legitimate and necessary PFA expense. Remember: the PFA is NOT covered by the school insurance.',
+      source: 'Constitution Clause 4; Parentkind Governance Guide' },
+    { keywords: ['bank charge','bank fee','parentkind','membership fee','subscription','printing','admin'],
+      verdict: 'allowed', label: 'ALLOWED - RUNNING COSTS',
+      answer: 'Legitimate running costs such as bank charges, Parentkind membership fees, printing and administrative expenses are acceptable PFA expenditure. Keep receipts for all spending.',
+      source: 'Parentkind Treasurer Guide 2026' },
+    { keywords: ['gift aid','hmrc','tax relief','donate','donation'],
+      verdict: 'allowed', label: 'ALLOWED IF REGISTERED',
+      answer: 'If registered with HMRC for Gift Aid, the PFA can claim an extra 25p for every pound donated by a UK taxpayer at no cost to the donor. This requires separate HMRC registration from charity registration.',
+      source: 'Parentkind Treasurer Guide 2026' },
+    { keywords: ['globe','map','artefact','history','geography','model','science kit'],
+      verdict: 'allowed', label: 'LIKELY ALLOWED',
+      answer: 'Geography and history artefacts, globes, maps, models and STEM kits are explicitly listed in our Spending Policy as learning resources beyond the basics that the PFA can fund.',
+      source: 'HH PFA Spending Policy 2026' },
+    // CAUTION
+    { keywords: ['gift','present','leaving','retiring','thank you','thank-you','appreciation','farewell','leaver'],
+      verdict: 'caution', label: 'NEEDS COMMITTEE DISCUSSION - LIKELY NOT PERMITTED',
+      answer: 'Personal gifts for teachers or committee members are generally considered outside charitable objectives. Our Spending Policy and the Parentkind Governance Guide are both clear that donors expect contributions to benefit pupils, not individuals. The committee should discuss carefully before proceeding.',
+      source: 'Parentkind Governance Guide; HH PFA Spending Policy 2026' },
+    { keywords: ['staff party','staff event','teacher party','end of year party','staff social','committee party'],
+      verdict: 'caution', label: 'NEEDS COMMITTEE DISCUSSION',
+      answer: 'A social event for staff only would be difficult to justify as advancing pupils education. A community event including parents and pupils in a school context may be more defensible. The committee must be able to clearly link any spending to the charitable objective.',
+      source: 'Parentkind Governance Guide; Constitution Clause 2' },
+    { keywords: ['building','maintenance','repair','renovation','painting','fence','roof','compliance'],
+      verdict: 'caution', label: 'NEEDS COMMITTEE DISCUSSION',
+      answer: 'Building and maintenance work is listed in our Spending Policy as something the PFA generally cannot fund, as it falls within statutory school responsibilities. The committee must carefully determine whether any specific work directly supports pupils education and is genuinely beyond statutory requirements.',
+      source: 'HH PFA Spending Policy 2026; Parentkind Governance Guide' },
+    { keywords: ['staffing','salary','wages','teacher pay','ta pay','employment','teaching assistant cost'],
+      verdict: 'denied', label: 'NOT PERMITTED',
+      answer: 'Staffing costs are explicitly listed in our Spending Policy as something the PFA cannot fund. Teacher and teaching assistant salaries are a statutory responsibility. The PFA should not fund staff costs under any circumstances.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(c)' },
+    { keywords: ['school request','headteacher asked','head asked','school wants','school needs'],
+      verdict: 'caution', label: 'NEEDS COMMITTEE DISCUSSION',
+      answer: 'While the PFA works closely with the school, the school cannot direct how PFA funds are spent. If the school has made a request, the committee must independently apply the three-question test from our Spending Policy and confirm the spending meets charitable objectives.',
+      source: 'HH PFA Spending Policy 2026; Parentkind Governance Guide' },
+    { keywords: ['vat','tax','reclaim vat'],
+      verdict: 'caution', label: 'IMPORTANT - READ CAREFULLY',
+      answer: 'The PFA is not VAT exempt and cannot reclaim VAT directly. However, if the school places and pays for an order of items it needs, the school can reclaim VAT and the PFA can reimburse the cost without VAT. The PFA cannot pay invoices directly to obtain this benefit.',
+      source: 'Parentkind Treasurer Guide 2026; Parentkind Governance Guide' },
+    // DENIED
+    { keywords: ['teacher gift','staff gift','voucher','flowers','hamper','personal gift','wine for teacher'],
+      verdict: 'denied', label: 'UNLIKELY PERMITTED',
+      answer: 'Personal gifts for teachers or staff are generally outside the PFA charitable objectives. Both our Spending Policy and the Parentkind Governance Guide are clear that PFA funds must benefit pupils, not individuals. A card signed by parents is always appropriate.',
+      source: 'Parentkind Governance Guide; HH PFA Spending Policy 2026' },
+    { keywords: ['textbook','exercise book','stationery','pencils','basic equipment','pens','rulers'],
+      verdict: 'denied', label: 'NOT PERMITTED - STATUTORY RESPONSIBILITY',
+      answer: 'Core curriculum materials such as textbooks, exercise books, stationery and basic essential equipment are listed in our Spending Policy as statutory responsibilities that the PFA should not fund. If the school must provide it for curriculum reasons, the PFA should not pay for it.',
+      source: 'HH PFA Spending Policy 2026; Constitution Clause 2(c)' },
+    { keywords: ['utility','utilities','heating','electric','water','operational cost'],
+      verdict: 'denied', label: 'NOT PERMITTED',
+      answer: 'Utilities and operational running costs are explicitly listed in our Spending Policy as things the PFA cannot fund. These are statutory responsibilities of the school.',
+      source: 'HH PFA Spending Policy 2026' },
+    { keywords: ['political','election','campaign','religious','church','faith'],
+      verdict: 'denied', label: 'NOT PERMITTED',
+      answer: 'The PFA constitution requires it to be non-party political and non-sectarian. Any political or religious spending is prohibited.',
+      source: 'Constitution Clause 3' },
+    // LICENCES
+    { keywords: ['alcohol','wine','beer','prosecco','bar','serve alcohol','selling alcohol','drinks licence'],
+      verdict: 'caution', label: 'LICENCE REQUIRED',
+      answer: 'Serving or selling alcohol at any PFA event requires a Temporary Event Notice (TEN) from your local council. Cost is 21 pounds per event; apply at least 10 clear working days in advance. It is illegal to include alcohol in a ticket price without a TEN. Maximum 500 people.',
+      source: 'Parentkind Governance Guide - Licences' },
+    { keywords: ['raffle','lottery','prize draw','tombola','raffle ticket'],
+      verdict: 'caution', label: 'CHECK LICENCE REQUIREMENTS',
+      answer: 'Selling raffle tickets in advance of the event requires a Small Society Lottery licence from your local council. Selling tickets on the night only does not require a licence. Children under 16 cannot buy or sell raffle tickets.',
+      source: 'Parentkind Governance Guide - Raffles and Lotteries' },
+    { keywords: ['film','movie','cinema','screening','film night','show a film'],
+      verdict: 'caution', label: 'LICENCE REQUIRED',
+      answer: 'A film licence is required to show films at PFA events. The school licence does NOT cover PFA events. Licences are available from MPLC or Filmbankmedia. Without one, fines of up to 5,000 pounds apply. A separate music licence is also needed for the soundtrack.',
+      source: 'Parentkind Governance Guide - Film Licences' },
+    { keywords: ['firework','fireworks','bonfire','display','bonfire night'],
+      verdict: 'caution', label: 'SIGNIFICANT REQUIREMENTS',
+      answer: 'Firework displays require local authority consultation, a full risk assessment, appropriate insurance, and notification to police and fire brigade at least 7 days before. Fireworks must be 100m from buildings. At least one First Aider and one steward per 250 spectators required.',
+      source: 'Parentkind Governance Guide - Fireworks' },
+    { keywords: ['play music','music licence','background music','dj','band','recorded music','disco'],
+      verdict: 'caution', label: 'LICENCE REQUIRED',
+      answer: 'Playing recorded or live music at PFA events requires TheMusicLicence. This applies to all non-curricular events. Note: a TEN does not cover music copyright. You may need both licences for an event with alcohol and music.',
+      source: 'Parentkind Governance Guide - Music Licences' },
+    // GOVERNANCE
+    { keywords: ['who approves','who decides','who can spend','authorise','approve spending','who authorises'],
+      verdict: 'allowed', label: 'ANSWER: THE COMMITTEE',
+      answer: 'All spending decisions are made collectively by the elected committee. The Treasurer manages records but does not approve spending alone. No single person can authorise spending unilaterally on behalf of the PFA.',
+      source: 'Parentkind Treasurer Guide 2026; Parentkind Governance Guide' },
+    { keywords: ['two signatories','signatory','payment approval','bank approval','dual signatory'],
+      verdict: 'allowed', label: 'BEST PRACTICE: TWO SIGNATORIES',
+      answer: 'Two signatories on all payments is the recommended best practice. This protects against fraud and errors. If your bank only allows single signatories, a robust financial control policy must be in place.',
+      source: 'Parentkind Treasurer Guide 2026; Parentkind Governance Guide' },
+    { keywords: ['school control','school tell us','headteacher decide','school dictate','school direct'],
+      verdict: 'denied', label: 'NO - THE SCHOOL CANNOT CONTROL PFA SPENDING',
+      answer: 'The PFA and school are legally separate entities. PFA funds belong to the PFA. The school cannot control, direct, or dictate how PFA funds are spent. The committee makes all final spending decisions.',
+      source: 'Parentkind Governance Guide - The Essentials' },
+    { keywords: ['conflict of interest','personal interest','own business','family member on committee'],
+      verdict: 'caution', label: 'CONFLICT OF INTEREST RULES APPLY',
+      answer: 'If a committee member has a personal or financial interest in a decision, they must: declare the conflict openly, leave the relevant discussion, and abstain from the vote. This must be recorded in the minutes.',
+      source: 'Parentkind Governance Guide - Conflict of Interest' }
+  ];
+
+  function findAnswer() {
+    var input = document.getElementById('questionInput').value.toLowerCase().trim();
+    if (!input) return;
+    var box = document.getElementById('answerBox');
+    var verdictEl = document.getElementById('answerVerdict');
+    var textEl = document.getElementById('answerText');
+    var sourceEl = document.getElementById('answerSource');
+    var best = null, bestScore = 0;
+    for (var i = 0; i < qaData.length; i++) {
+      var score = 0;
+      for (var j = 0; j < qaData[i].keywords.length; j++) {
+        if (input.indexOf(qaData[i].keywords[j]) !== -1) score++;
+      }
+      if (score > bestScore) { bestScore = score; best = qaData[i]; }
+    }
+    box.className = '';
+    box.style.display = 'block';
+    if (best && bestScore > 0) {
+      box.classList.add(best.verdict);
+      verdictEl.textContent = best.label;
+      textEl.textContent = best.answer;
+      sourceEl.textContent = 'Based on: ' + best.source;
+    } else {
+      box.classList.add('fallback');
+      verdictEl.textContent = 'No specific match found';
+      textEl.innerHTML = 'We could not find a specific answer to your question in our documents. This does not mean it is not allowed - it may just need a committee discussion.<br><br><strong>Next steps:</strong><br>- Speak to the Treasurer or Chair<br>- Use the AI prompt tool above for a more detailed answer<br>- Contact Parentkind: 0300 123 5460 / info@parentkind.org';
+      sourceEl.textContent = '';
+    }
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+})();
+</script>
+</body>
+</html>
